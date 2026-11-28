@@ -1,0 +1,126 @@
+﻿@{
+    ViewData["Title"] = "داشبورد";
+    ViewData["ActiveMenu"] = "dashboard";
+
+    int V(string key) => (int?)ViewData[key] ?? 0;
+}
+@model IReadOnlyList<SoulOfSeoul.Infrastructure.Logging.LogEntry>
+<div class="page-header dashboard-heading">
+    <div><span class="eyebrow">OVERVIEW / نمای کلی</span><h1>خوش آمدید، ادمین</h1><p class="page-description">نمایی از فعالیت‌ها و وضعیت سایت شما</p></div>
+    <span class="date-pill"><i class="bi bi-calendar3"></i> @DateTime.UtcNow.ToShamsi()</span>
+</div>
+
+<!-- خلاصه کلی -->
+<section class="grid grid-4">
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-people-fill"></i></div>
+        <div><div class="stat-label">کل کاربران</div><div class="stat-value">@V("TotalUsers")</div></div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon success"><i class="bi bi-journal-richtext"></i></div>
+        <div><div class="stat-label">کل استوری‌ها</div><div class="stat-value">@V("TotalStories")</div></div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon info"><i class="bi bi-envelope-fill"></i></div>
+        <div><div class="stat-label">کل پیام‌ها</div><div class="stat-value">@V("TotalContacts")</div></div>
+    </div>
+    <div class="card stat-card">
+        <div class="stat-icon warning"><i class="bi bi-eye-fill"></i></div>
+        <div><div class="stat-label">بازدید امروز</div><div class="stat-value">@V("TodayViews")</div></div>
+    </div>
+</section>
+
+<!-- آمار سرویس‌ها -->
+<h3 class="section-title">آمار سرویس‌ها</h3>
+<section class="grid grid-2">
+
+    <div class="card service-card">
+        <div class="card-header"><span><i class="bi bi-envelope"></i> پیام‌ها</span><a href="/admin/Contact" class="btn btn-sm btn-outline">مدیریت</a></div>
+        <div class="card-body">
+            <div><div class="mini-value">@V("NewContacts")</div><div class="mini-label">جدید</div></div>
+            <div><div class="mini-value">@V("ReadContacts")</div><div class="mini-label">خوانده‌شده</div></div>
+            <div><div class="mini-value">@V("RepliedContacts")</div><div class="mini-label">پاسخ‌داده‌شده</div></div>
+        </div>
+    </div>
+
+    <div class="card service-card">
+        <div class="card-header"><span><i class="bi bi-people"></i> کاربران</span><a href="#" class="btn btn-sm btn-outline">مدیریت</a></div>
+        <div class="card-body">
+            <div><div class="mini-value">@V("TotalUsers")</div><div class="mini-label">کل</div></div>
+            <div><div class="mini-value">@V("ActiveUsers")</div><div class="mini-label">فعال</div></div>
+            <div><div class="mini-value">@V("NewUsersToday")</div><div class="mini-label">عضو جدید امروز</div></div>
+        </div>
+    </div>
+
+    <div class="card service-card">
+        <div class="card-header"><span><i class="bi bi-journal-richtext"></i> استوری‌ها</span><a href="/admin/Story" class="btn btn-sm btn-outline">مدیریت</a></div>
+        <div class="card-body">
+            <div><div class="mini-value">@V("TotalStories")</div><div class="mini-label">کل</div></div>
+            <div><div class="mini-value">@V("ActiveStories")</div><div class="mini-label">فعال</div></div>
+            <div><div class="mini-value">@V("ExpiredStories")</div><div class="mini-label">منقضی</div></div>
+
+        </div>
+    </div>
+
+    <div class="card" id="storageCard"
+         data-url="@Url.Action("Storage", "Admin", new { area = "Admin" })">
+        <div class="card-header"><span><i class="bi bi-hdd"></i> وضعیت سیستم</span></div>
+        <div class="card-body">
+            <div class="storage-head">
+                <span class="stat-label">فضای ذخیره سازی</span>
+                <span class="storage-text" id="storageText">در حال محاسبه…</span>
+            </div>
+            <div class="progress">
+                <span id="storageBar"></span>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+<!-- فعالیت‌ها و دسترسی سریع -->
+<h3 class="section-title">‌لاگ های سیستم </h3>
+<section class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <span>‌آخرین لاگ ها</span>
+            <span id="logStatus" class="stat-label"></span>
+            <span id="logCountdown" class="stat-label"></span>
+        </div>
+        <div class="card-body">
+            <div id="logBox" class="log-box" data-url="@Url.Action("Logs", "Admin", new { area = "Admin" })">
+                <ul id="logList" class="log-list">
+                    @foreach (var l in Model)
+                    {
+                        <li class="log-item log-@l.Level.ToString().ToLower()">
+                            <span class="log-level">@l.Level</span>
+                            <span class="log-time">@l.TimeUtc.ToShamsi()</span><br />
+                            <span>@l.Message</span>
+                        </li>
+                    }
+                </ul>
+                <div id="logEmpty" class="empty-state" hidden="@Model.Any()">
+                    خطا و موردی گزارش نشد
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="card">
+        <div class="card-header"><span>دسترسی سریع</span></div>
+        <div class="card-body">
+            <div class="quick-links">
+                <a class="btn btn-outline" href="/admin/Contact"><i class="bi bi-envelope"></i> پیام‌ها</a>
+                <a class="btn btn-outline" href="#"><i class="bi bi-people"></i> کاربران</a>
+                <a class="btn btn-outline" href="/admin/Story"><i class="bi bi-journal-richtext"></i> استوری‌ها</a>
+                <a class="btn btn-outline" href="#"><i class="bi bi-gear"></i> تنظیمات</a>
+                <a class="btn btn-outline" href="/admin/Artist"><i class="bi bi-person-bounding-box"></i>هنرمندان</a>
+                <a class="btn btn-outline" href="/admin/album"><i class="bi bi-journal-album"></i>آلبوم ها</a>
+                <a class="btn btn-outline" href="/admin/track"><i class="bi bi-music-note-beamed"></i>ترک ها</a>
+            </div>
+        </div>
+    </div>
+</section>
+

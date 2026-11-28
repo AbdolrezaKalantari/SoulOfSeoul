@@ -1,0 +1,87 @@
+﻿@using SoulOfSeoul.Domain.Emuns
+@using SoulOfSeoul.WebApp.Areas.Admin.Models
+@model AlbumCreateViewModel
+@{
+    ViewData["Title"] = "ثبت آلبوم جدید";
+}
+
+<div class="page-header">
+    <h1>ثبت آلبوم جدید</h1>
+    <a asp-action="Index" class="btn btn-outline">بازگشت به لیست</a>
+</div>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+        <div class="form-grid">
+            <div class="form-group">
+                <label asp-for="Album.ArtistId">هنرمند</label>
+                <select asp-for="Album.ArtistId" asp-items="Model.Artists" class="form-control">
+                    <option value="">انتخاب هنرمند...</option>
+                </select>
+                <span asp-validation-for="Album.ArtistId" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.Type">نوع آلبوم</label>
+                <select asp-for="Album.Type" asp-items="Html.GetEnumSelectList<AlbumType>()" class="form-control">
+                    <option value="">انتخاب نوع...</option>
+                </select>
+                <span asp-validation-for="Album.Type" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.Title">عنوان (انگلیسی)</label>
+                <input asp-for="Album.Title" dir="ltr" class="form-control" />
+                <span asp-validation-for="Album.Title" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.TitleFa">عنوان (فارسی)</label>
+                <input asp-for="Album.TitleFa" class="form-control" />
+                <span asp-validation-for="Album.TitleFa" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.Slug">اسلاگ</label>
+                <input asp-for="Album.Slug" dir="ltr" placeholder="خالی بماند تا از عنوان ساخته شود" class="form-control" />
+                <span asp-validation-for="Album.Slug" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.ReleaseDate">تاریخ انتشار</label>
+                <input asp-for="Album.ReleaseDate" type="date" class="form-control" />
+                <span asp-validation-for="Album.ReleaseDate" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-full full">
+                <label asp-for="Album.Description">توضیحات</label>
+                <textarea asp-for="Album.Description" rows="4" class="form-control"></textarea>
+                <span asp-validation-for="Album.Description" class="field-error"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Album.CoverFile">تصویر کاور</label>
+                <input asp-for="Album.CoverFile" type="file" accept="image/*" id="coverInput" data-preview="coverPreview" class="form-control" />
+                <span asp-validation-for="Album.CoverFile" class="field-error"></span>
+                <img id="coverPreview" class="cover-preview" alt="" hidden />
+            </div>
+
+            <div class="form-group check">
+                <label class="form-check check-label">
+                    <input asp-for="Album.IsPublished" type="checkbox" />
+                    منتشر شود
+                </label>
+            </div>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">ثبت آلبوم</button>
+        </div>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

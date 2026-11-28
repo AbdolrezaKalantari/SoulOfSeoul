@@ -1,0 +1,92 @@
+﻿@using SoulOfSeoul.Application.DTOs.Track
+@model List<TrackListItemDto>
+@{
+    ViewData["Title"] = "لیست ترک‌ها";
+}
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-error" role="alert">@err</div>
+}
+
+<div class="page-header">
+    <h1>
+        ترک‌ها
+        <span class="badge badge-info track-count-badge" id="trackCount">@Model.Count</span>
+    </h1>
+    <a asp-action="Create" class="btn btn-primary">
+        <span>+</span>
+        ثبت ترک جدید
+    </a>
+</div>
+
+@if (TempData["Success"] is string msg)
+{
+    <div class="alert alert-success" role="status">@msg</div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <input type="search" id="trackSearch" class="form-control track-search-box"
+               placeholder="جستجو در عنوان یا آلبوم..." autocomplete="off" />
+
+        <div class="table-wrap track-table-container">
+            <table id="trackTable" class="table track-table">
+                <colgroup>
+                    <col class="track-col-number" />
+                    <col class="track-col-title" />
+                    <col class="track-col-album" />
+                    <col class="track-col-duration" />
+                    <col class="track-col-size" />
+                    <col class="track-col-plays" />
+                    <col class="track-col-status" />
+                    <col class="track-col-actions" />
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>عنوان</th>
+                        <th>آلبوم</th>
+                        <th>مدت</th>
+                        <th>حجم</th>
+                        <th>پخش</th>
+                        <th>وضعیت</th>
+                        <th>عملیات</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var t in Model)
+                    {
+                        <tr data-search="@($"{t.TitleFa} {t.Title} {t.AlbumTitle} {t.Slug}".ToLowerInvariant())">
+                            <td><span class="track-number">@t.TrackNumber</span></td>
+                            <td class="track-title-cell">
+                                <span class="track-title">@t.TitleFa</span>
+                                <small class="track-title-en" dir="ltr">@t.Title</small>
+                            </td>
+                            <td>@t.AlbumTitle</td>
+                            <td dir="ltr">@(t.Duration ?? "-")</td>
+                            <td dir="ltr">@t.FileSize</td>
+                            <td>@t.PlayCount</td>
+                            <td>
+                                <span class="badge track-status-badge @(t.IsPublished ? "published badge-success" : "draft badge-muted")">
+                                    @(t.IsPublished ? "منتشر" : "پیش‌نویس")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="track-actions">
+                                    <a asp-action="Edit" asp-route-id="@t.Id" class="btn btn-outline btn-sm">ویرایش</a>
+                                    <form asp-action="Delete" asp-route-id="@t.Id" method="post"
+                                          data-confirm="ترک «@t.TitleFa» و فایل صوتی آن برای همیشه حذف شود؟">
+                                        <button type="submit" class="btn btn-danger btn-sm">حذف</button>
+                                    </form>
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <p id="noResult" class="track-no-result" hidden>موردی پیدا نشد.</p>
+        </div>
+    </div>
+</div>

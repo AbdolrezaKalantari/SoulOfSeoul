@@ -1,0 +1,217 @@
+﻿@using SoulOfSeoul.Application.DTOs.Artist
+@using SoulOfSeoul.Domain.Emuns
+@model ArtistDetailsDto
+
+@{
+    var title = string.IsNullOrWhiteSpace(Model.NameFa) ? Model.Name : Model.NameFa;
+    var typeTitle = Model.Type switch
+    {
+        ArtistType.SoloArtist => "هنرمند سولو",
+        ArtistType.Group => "گروه موسیقی",
+        ArtistType.Band => "باند موسیقی",
+        ArtistType.Orchestra => "ارکستر",
+        _ => "هنرمند"
+    };
+    var bioText = string.IsNullOrWhiteSpace(Model.Bio)
+        ? string.Empty
+        : System.Net.WebUtility.HtmlDecode(System.Text.RegularExpressions.Regex.Replace(Model.Bio, "<[^>]+>", " "));
+    bioText = System.Text.RegularExpressions.Regex.Replace(bioText, "\\s+", " ").Trim();
+    var description = bioText.Length > 157 ? $"{bioText[..157].TrimEnd()}…" : bioText;
+    if (string.IsNullOrWhiteSpace(description)) description = $"بیوگرافی، آلبوم‌ها و اطلاعات {title}";
+
+    ViewData["Title"] = title;
+    ViewData["Description"] = description;
+
+    var sameAs = new[] { Model.Instagram, Model.Youtube, Model.Spotify }
+        .Where(url => !string.IsNullOrWhiteSpace(url))
+        .Select(url => url!)
+        .ToArray();
+    var structuredData = new Dictionary<string, object?>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = Model.Type is ArtistType.Group or ArtistType.Band or ArtistType.Orchestra ? "MusicGroup" : "Person",
+        ["name"] = title,
+        ["description"] = description,
+        ["sameAs"] = sameAs
+    };
+    if (!string.IsNullOrWhiteSpace(Model.Name) && Model.Name != title)
+    {
+        structuredData["alternateName"] = Model.Name;
+    }
+
+    static string FormatCount(int n) => n switch
+    {
+        >= 1_000_000 => (n / 1_000_000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "M",
+        >= 1_000 => (n / 1_000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "K",
+        _ => n.ToString()
+    };
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/artists-Details.css" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/artists-Details.min.css" data-page-style asp-append-version="true" />
+    </environment>
+}
+
+<script type="application/ld+json">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(structuredData))</script>
+
+<div class="ad-page" dir="rtl">
+    <section class="ad-hero" aria-labelledby="artistName">
+        @if (!string.IsNullOrWhiteSpace(Model.CoverImagePath))
+        {
+            <img class="ad-hero__cover" src="@Model.CoverImagePath" alt="" width="1600" height="600"
+                 fetchpriority="high" decoding="async" draggable="false" />
+        }
+
+        <div class="site-container ad-hero__inner">
+            <div class="ad-hero__profile">
+                <div class="ad-avatar">
+                    @if (!string.IsNullOrWhiteSpace(Model.ProfileImagePath))
+                    {
+                        <img src="@Model.ProfileImagePath" alt="@title" width="160" height="160"
+                             decoding="async" fetchpriority="high" draggable="false" />
+                    }
+                    else
+                    {
+                        <span aria-hidden="true">♪</span>
+                    }
+                </div>
+
+                <div class="ad-hero__content">
+                    <span class="ad-hero__type">@typeTitle</span>
+                    <h1 class="ad-name" id="artistName">@title</h1>
+                    <p class="ad-en" dir="ltr">@Model.Name</p>
+                    @if (!string.IsNullOrWhiteSpace(Model.NativeName))
+                    {
+                        <p class="ad-native" dir="auto">@Model.NativeName</p>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="site-container ad-main">
+        <div class="ad-topbar">
+            <nav class="ad-crumbs" aria-label="مسیر صفحه">
+                <a href="/">خانه</a><span aria-hidden="true">/</span>
+                <a href="/artists">هنرمندان</a><span aria-hidden="true">/</span>
+                <span aria-current="page">@title</span>
+            </nav>
+
+            <a class="ad-back" href="/artists">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M19 12H5M12 5l-7 7 7 7" /></svg>
+                بازگشت به هنرمندان
+            </a>
+        </div>
+
+        <div class="ad-layout">
+            <aside class="ad-side" aria-labelledby="profileTitle">
+                <div class="ad-side__head">
+                    <span class="ad-eyebrow">پروفایل</span>
+                    <h2 class="visually-hidden" id="profileTitle">اطلاعات @title</h2>
+                </div>
+
+                <dl class="ad-facts">
+                    <div>
+                        <dt>نوع هنرمند</dt>
+                        <dd>@typeTitle</dd>
+                    </div>
+                    @if (!string.IsNullOrWhiteSpace(Model.Country))
+                    {
+                        <div>
+                            <dt>کشور</dt>
+                            <dd>@Model.Country</dd>
+                        </div>
+                    }
+                    @if (Model.Debut is not null)
+                    {
+                        <div>
+                            <dt>شروع فعالیت</dt>
+                            <dd>@Model.Debut.Value.Year</dd>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(Model.CompanyName))
+                    {
+                        <div>
+                            <dt>شرکت</dt>
+                            <dd>@Model.CompanyName</dd>
+                        </div>
+                    }
+                    <div>
+                        <dt>دنبال‌کننده</dt>
+                        <dd dir="ltr">@FormatCount(Model.FollowersCount)</dd>
+                    </div>
+                </dl>
+
+                @if (sameAs.Length > 0)
+                {
+                    <nav class="ad-links" aria-label="شبکه‌های اجتماعی @title">
+                        @if (!string.IsNullOrWhiteSpace(Model.Instagram))
+                        {
+                            <a class="ad-link ad-link--ig" href="@Model.Instagram" target="_blank" rel="noopener noreferrer" aria-label="Instagram؛ باز شدن در تب جدید">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" /></svg>
+                                <span>Instagram</span>
+                            </a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Youtube))
+                        {
+                            <a class="ad-link ad-link--yt" href="@Model.Youtube" target="_blank" rel="noopener noreferrer" aria-label="YouTube؛ باز شدن در تب جدید">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M23 7.2a3 3 0 00-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 001 7.2 31 31 0 00.5 12 31 31 0 001 16.8a3 3 0 002.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 002.1-2.1c.4-1.6.5-3.2.5-4.8s-.1-3.2-.5-4.8zM9.8 15V9l5.2 3-5.2 3z" /></svg>
+                                <span>YouTube</span>
+                            </a>
+                        }
+                        @if (!string.IsNullOrWhiteSpace(Model.Spotify))
+                        {
+                            <a class="ad-link ad-link--sp" href="@Model.Spotify" target="_blank" rel="noopener noreferrer" aria-label="Spotify؛ باز شدن در تب جدید">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M7 9.5c3.5-1 7-.7 10 1M7.5 12.8c3-.8 6-.5 8.5 1M8 16c2.4-.6 4.6-.4 6.5.7" /></svg>
+                                <span>Spotify</span>
+                            </a>
+                        }
+                    </nav>
+                }
+            </aside>
+
+            <article class="ad-content" aria-labelledby="bioTitle">
+                <span class="ad-eyebrow">درباره هنرمند</span>
+                <h2 class="ad-content__title" id="bioTitle">داستان و بیوگرافی @title</h2>
+
+                @if (!string.IsNullOrWhiteSpace(Model.Bio))
+                {
+                    <div class="ad-bio">@Html.Raw(BioRenderer.Render(Model.Bio))</div>
+                }
+                else
+                {
+                    <p class="ad-empty">بیوگرافی هنوز ثبت نشده است.</p>
+                }
+            </article>
+        </div>
+        <section class="ad-albums" id="artistAlbums" data-albums-url="/artists/@Model.Id/albums"
+                 data-state="idle" aria-labelledby="artistAlbumsTitle" aria-busy="false">
+            <div class="ad-albums__head">
+                <div class="ad-albums__heading">
+                    <span class="ad-eyebrow">دیسکوگرافی</span>
+                    <h2 class="ad-content__title" id="artistAlbumsTitle">آلبوم‌های @title</h2>
+                </div>
+                <span class="ad-albums__count" data-albums-count aria-live="polite" hidden></span>
+            </div>
+
+            <div class="ad-albums__skeleton" data-albums-skeleton aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <p class="ad-albums__message" data-albums-message role="status" hidden></p>
+            <div class="ad-albums__slot" data-albums-slot hidden></div>
+            <button class="ad-albums__retry" data-albums-retry type="button" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 10-2.3 5.7M20 4v7h-7" /></svg>
+                تلاش دوباره
+            </button>
+            <noscript>
+                <p class="ad-albums__message">برای بارگذاری آلبوم‌ها، جاوااسکریپت را فعال کنید.</p>
+            </noscript>
+        </section>
+    </div>
+
+</div>
+

@@ -1,0 +1,11 @@
+@using SoulOfSeoul.Application.DTOs.Album
+@model IReadOnlyList<HomeAlbumDto>
+
+@{
+    ViewData["AlbumSectionId"] = "ringtoneAlbums";
+    ViewData["AlbumSectionEyebrow"] = "صدای شما";
+    ViewData["AlbumSectionTitle"] = "آلبوم‌های زنگ‌خور";
+    ViewData["AlbumSectionDescription"] = "آهنگ‌های محبوب را به انتخاب‌های روزمره‌تان تبدیل کنید.";
+}
+
+@await Html.PartialAsync("_HomeAlbumCollection", Model, ViewData)

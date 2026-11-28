@@ -1,0 +1,210 @@
+@{
+    ViewData["Title"] = "قوانین و سیاست‌های وب‌سایت";
+    ViewData["Description"] = "شرایط استفاده، حریم خصوصی، کوکی‌ها، حقوق مالکیت فکری و راهنمای گزارش تخلف در روح سئول را بخوانید.";
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/policies.css" data-page-style="true" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/policies.min.css" data-page-style="true" asp-append-version="true" />
+    </environment>
+}
+
+<article class="policies-page site-container" dir="rtl" aria-labelledby="policies-title">
+    <nav class="policies-breadcrumb" aria-label="مسیر صفحه">
+        <ol>
+            <li><a href="/">خانه</a></li>
+            <li aria-current="page">قوانین و سیاست‌ها</li>
+        </ol>
+    </nav>
+
+    <header class="policies-hero apple-hero-scope">
+        <div class="policies-hero__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v5.6c0 4.3 3 7.8 7.5 9.4 4.5-1.6 7.5-5.1 7.5-9.4V6L12 3Z" />
+                <path d="m8.8 12 2 2 4.4-4.5" />
+            </svg>
+        </div>
+        <p class="policies-hero__eyebrow">شفافیت، اعتماد و احترام به هنر</p>
+        <h1 id="policies-title">قوانین و سیاست‌های وب‌سایت</h1>
+        <p class="policies-hero__lead">با استفاده از روح سئول، شرایط دسترسی به خدمات، نحوه نگهداری اطلاعات شما و تعهد ما به حقوق هنرمندان را بهتر بشناسید.</p>
+        <div class="policies-hero__meta">
+            <span>آخرین به‌روزرسانی: <time datetime="2026-11-26">۵ آذر ۱۴۰۵</time></span>
+            <span>زمان مطالعه: حدود ۸ دقیقه</span>
+        </div>
+    </header>
+
+    <div class="policies-notice" role="note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" stroke-linecap="round" />
+        </svg>
+        <p><strong>پیش از استفاده:</strong> لطفاً این سیاست‌ها را با دقت مطالعه کنید. ادامه استفاده از وب‌سایت به معنای پذیرش شرایط زیر است. اگر با بخشی از آنها موافق نیستید، استفاده از خدمات را متوقف کنید.</p>
+    </div>
+
+    <div class="policies-layout">
+        <aside class="policies-sidebar" aria-labelledby="policies-toc-title">
+            <div class="policies-sidebar__card">
+                <h2 id="policies-toc-title">در این صفحه</h2>
+                <nav class="policies-toc" aria-label="فهرست سیاست‌ها">
+                    <a href="#general-terms">شرایط عمومی استفاده</a>
+                    <a href="#privacy">حریم خصوصی</a>
+                    <a href="#cookies">کوکی‌ها و ذخیره‌سازی</a>
+                    <a href="#copyright">حقوق مالکیت فکری</a>
+                    <a href="#dmca">گزارش تخلف و DMCA</a>
+                    <a href="#audio-downloads">پخش و دانلود موسیقی</a>
+                    <a href="#accounts">حساب‌های کاربری و امنیت</a>
+                    <a href="#children">کاربران کم‌سن</a>
+                    <a href="#third-parties">خدمات شخص ثالث</a>
+                    <a href="#changes-contact">تغییر سیاست‌ها و تماس</a>
+                </nav>
+                <button class="policies-print" id="policiesPrint" type="button">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" /><path d="M17 11h.01" />
+                    </svg>
+                    چاپ یا ذخیره به‌صورت PDF
+                </button>
+            </div>
+        </aside>
+
+        <div class="policies-content">
+            <div class="policies-progress" aria-hidden="true"><span id="policiesProgress"></span></div>
+
+            <section class="policies-section" id="general-terms" aria-labelledby="general-terms-title">
+                <span class="policies-section__number" aria-hidden="true">۰۱</span>
+                <h2 id="general-terms-title">شرایط عمومی استفاده</h2>
+                <p>روح سئول یک پلتفرم فارسی‌زبان برای معرفی هنرمندان، آلبوم‌ها و محتوای مرتبط با موسیقی است. هدف ما فراهم کردن تجربه‌ای مرتب، قابل اعتماد و احترام‌آمیز برای شنوندگان و معرفی آثار است.</p>
+                <h3>دسترسی به خدمات</h3>
+                <ul>
+                    <li>استفاده از وب‌سایت برای اهداف شخصی، غیرتجاری و مطابق قوانین قابل قبول است.</li>
+                    <li>بخش‌هایی از خدمات ممکن است به ثبت‌نام، ورود به حساب یا نگهداری اتصال اینترنت نیاز داشته باشند.</li>
+                    <li>ما تلاش می‌کنیم خدمات را به‌صورت پیوسته ارائه دهیم، اما امکان توقف موقت برای نگهداری، ارتقا یا رفع اختلاف را داریم.</li>
+                    <li>شما مسئول امنیت دستگاه و اتصال اینترنتی مورد استفاده برای دسترسی به وب‌سایت هستید.</li>
+                </ul>
+                <h3>رفتار پذیرفتنی</h3>
+                <p>از هرگونه اقدام که موجب اختلال در خدمات، دسترسی غیرمجاز، انتشار محتوای به‌صورت غیرقانونی به‌دست‌آمده، آزار و تهدید، توهین، تبلیغات مزاحم، جمع‌آوری خودکار بیش از حد یا نفوذ به سیستم‌های ما شود، اکیداً خودداری کنید. استفاده تجاری از محتوای وب‌سایت بدون اجازه کتبی نیز مجاز نیست.</p>
+            </section>
+
+            <section class="policies-section" id="privacy" aria-labelledby="privacy-title">
+                <span class="policies-section__number" aria-hidden="true">۰۲</span>
+                <h2 id="privacy-title">حریم خصوصی</h2>
+                <p>ما به حریم خصوصی شما احترام می‌گذاریم و فقط اطلاعاتی را جمع‌آوری می‌کنیم که برای ارائه خدمات، پاسخ به درخواست‌ها یا حفظ امنیت وب‌سایت ضروری باشند.</p>
+                <h3>اطلاعاتی که ممکن است دریافت کنیم</h3>
+                <ul>
+                    <li><strong>اطلاعات حساب:</strong> نام کاربری، ایمیل و اطلاعاتی که هنگام ثبت‌نام یا ورود ارائه می‌کنید.</li>
+                    <li><strong>اطلاعات تماس:</strong> نام، ایمیل، موضوع و متن پیام ارسالی از فرم ارتباط با ما.</li>
+                    <li><strong>اطلاعات فنی:</strong> نوع مرورگر، سیستم‌عامل، نشانی IP و داده‌های ضروری برای امنیت و تشخیص خطا.</li>
+                    <li><strong>تنظیمات دستگاه:</strong> وضعیت صوتی پخش‌کننده و ترجیحات ذخیره‌شده در مرورگر شما.</li>
+                </ul>
+                <h3>اهداف پردازش اطلاعات</h3>
+                <p>اطلاعات برای احراز هویت، حفظ نشست ورود، پاسخ به پیام‌ها، ارائه قابلیت‌های کاربری، تشخیص سوءاستفاده و بهبود کیفیت خدمات استفاده می‌شوند. ما اطلاعات شما را بدون رضایت شما به شخص ثالث برای تبلیغات هدفمند فروش نمی‌دهیم.</p>
+                <h3>نگهداری و امنیت</h3>
+                <p>اطلاعات فقط تا زمانی که برای هدف جمع‌آوری شده، ارائه خدمات یا انجام تعهدات قانونی لازم است نگهداری می‌شود. اقدامات امنیتی متناسب، از جمله کنترل دسترسی و استفاده از نشست‌های احرازشده، برای محافظت از اطلاعات به کار می‌رود؛ با این حال هیچ روش انتقال یا نگهداری دیجیتالی امنیت مطلق را تضمین نمی‌کند.</p>
+                <h3>حقوق شما</h3>
+                <p>شما می‌توانید دسترسی، اصلاح یا حذف اطلاعات حساب خود را درخواست کنید. برای بررسی درخواست‌های مربوط به حریم خصوصی، از <a href="/contact-us">فرم ارتباط با ما</a> استفاده کنید. ممکن است برای جلوگیری از سوءاستفاده، هویت شما را بررسی کنیم.</p>
+            </section>
+
+            <section class="policies-section" id="cookies" aria-labelledby="cookies-title">
+                <span class="policies-section__number" aria-hidden="true">۰۳</span>
+                <h2 id="cookies-title">کوکی‌ها و ذخیره‌سازی</h2>
+                <p>وب‌سایت از کوکی و فناوری‌های مشابه مرورگر برای نگهداری وضعیت ورود و بهبود تجربه استفاده می‌کند.</p>
+                <ul>
+                    <li><strong>کوکی‌های ضروری:</strong> برای احراز هویت، حفظ نشست امن و جلوگیری از درخواست‌های جعلی استفاده می‌شوند و معمولاً بدون آن‌ها امکان استفاده از بخش‌های خصوصی وجود ندارد.</li>
+                    <li><strong>تنظیمات محلی:</strong> برخی ترجیحات، مانند وضعیت صدا، ممکن است در حافظه محلی مرورگر ذخیره شوند.</li>
+                </ul>
+                <p>کوکی‌های ضروری طبق تصمیم شما برای استفاده از خدمات ضروری هستند. می‌توانید کوکی‌ها را از تنظیمات مرورگر حذف یا مسدود کنید؛ در این صورت ممکن است بخشی از قابلیت‌ها در دسترس نباشد یا هر بار نیاز به ورود مجدد باشد.</p>
+            </section>
+
+            <section class="policies-section" id="copyright" aria-labelledby="copyright-title">
+                <span class="policies-section__number" aria-hidden="true">۰۴</span>
+                <h2 id="copyright-title">حقوق مالکیت فکری</h2>
+                <p>تمام کاورها، تصاویر، متن‌ها، نشان‌ها، طراحی رابط کاربری و محتوای صوتی متعلق به صاحبان مالکیت فکری مربوط به آن و تحت قوانین مالکیت فکری ایران و معاهدات بین‌المللی مرتبط قرار دارد.</p>
+                <p>معرفی یک اثر در وب‌سایت به معنای واگذاری یا بی‌قیدو شرط کردن حق استفاده از آن نیست. بازنشر، کپی، اصلاح، توزیع، اجرای عمومی، فروش یا استخراج محتوای صوتی و تصویری بدون مجوز قانونی صاحب حق مجاز نیست.</p>
+                <p>اگر صاحب یک اثر هستید یا نماینده قانونی صاحب حق می‌باشید و با نمایش یا استفاده از اثر خود در این وب‌سایت مخالفید، می‌توانید یک درخواست بررسی یا حذف ثبت کنید.</p>
+            </section>
+
+            <section class="policies-section" id="dmca" aria-labelledby="dmca-title">
+                <span class="policies-section__number" aria-hidden="true">۰۵</span>
+                <h2 id="dmca-title">گزارش تخلف و رویه DMCA</h2>
+                <p>برای ارسال اعلامیه تخلف، لطفاً از <a href="/contact-us">فرم ارتباط با ما</a> استفاده کنید و موضوع را «صدور مجوز و لایسنس» انتخاب کنید. اعلامیه باید به‌طور منصفانه و دقیق باشد و شامل موارد زیر باشد:</p>
+                <ol>
+                    <li>نام و راه ارتباطی شما و، در صورت نمایندگی، نام صاحب حق.</li>
+                    <li>نشانی دقیق صفحه یا محتوایی که موضوع ادعاست.</li>
+                    <li>شناسایی اثر محافظت‌شده و مدارک یا توضیحی که مالکیت یا نمایندگی شما را نشان می‌دهد.</li>
+                    <li>بیانیه صادقانه مبنی بر برخورد با قوانین و مجوز نداشتن شما برای استفاده مورد ادعا.</li>
+                    <li>تأیید صحت اطلاعات و تعهد به همکاری در بررسی، با در نظر گرفتن مسئولیت حقوقی اعلامیه‌های خلاف واقع.</li>
+                </ol>
+                <p>درخواست‌های معتبر پس از بررسی، در چارچوب قوانین قابل اجرا و مهلت‌های قانونی رسیدگی می‌شوند. اعلامیه‌های ناقص یا گمراه‌کننده ممکن است نیازمند تکمیل باشند. در صورت دریافت اعلامیه موجه، با ارائه‌دهنده محتوا یا کاربر مرتبط تماس گرفته می‌شود تا پاسخ یا اقدام مناسب ارائه شود.</p>
+            </section>
+
+            <section class="policies-section" id="audio-downloads" aria-labelledby="audio-downloads-title">
+                <span class="policies-section__number" aria-hidden="true">۰۶</span>
+                <h2 id="audio-downloads-title">پخش و دانلود موسیقی</h2>
+                <p>ابزار پخش و دانلود صرفاً برای دسترسی به محتوایی است که وب‌سایت مجاز به ارائه آن است. وجود دکمه دانلود به معنای اعطای حق بازنشر یا استفاده تجاری نیست.</p>
+                <ul>
+                    <li>دانلود فایل صوتی برای استفاده شخصی و در چارچوب مجوز مربوط به آن مجاز است.</li>
+                    <li>انتشار فایل دانلودشده در شبکه‌های اجتماعی، کانال‌ها، وب‌سایت‌های دیگر یا پلتفرم‌های اشتراک‌گذاری فایل نیازمند مجوز جداگانه است.</li>
+                    <li>فروش، اجاره، برش و ترکیب تجاری یا حذف اطلاعات مالکیت فایل بدون اجازه مجاز نیست.</li>
+                    <li>کیفیت و قالب فایل ممکن است بسته به نسخه موجود، محدودیت‌های فنی یا تغییرات ارائه‌دهنده محتوا متفاوت باشد.</li>
+                </ul>
+            </section>
+
+            <section class="policies-section" id="accounts" aria-labelledby="accounts-title">
+                <span class="policies-section__number" aria-hidden="true">۰۷</span>
+                <h2 id="accounts-title">حساب‌های کاربری و امنیت</h2>
+                <p>در صورت ایجاد حساب، متعهد به ارائه اطلاعات درست، حفظ رمز عبور و مسئولیت فعالیت‌هایی هستید که از طریق حساب شما انجام می‌شود. رمز عبور قوی و منحصربه‌فرد انتخاب کنید و آن را در اختیار دیگران قرار ندهید.</p>
+                <p>اگر از دسترسی غیرمجاز، تغییرات ناخواسته یا نشت اطلاعات حساب مطلع شدید، فوراً رمز عبور را تغییر دهید و با پشتیبانی تماس بگیرید. ما ممکن است دسترسی حساب‌هایی را که نشانه‌ای از سوءاستفاده دارند، برای بررسی امنیتی محدود کنیم.</p>
+            </section>
+
+            <section class="policies-section" id="children" aria-labelledby="children-title">
+                <span class="policies-section__number" aria-hidden="true">۰۸</span>
+                <h2 id="children-title">کاربران کم‌سن</h2>
+                <p>خدمات وب‌سایت برای عموم کاربران طراحی شده و قرار نیست اطلاعات شخصی کودکان را جمع‌آوری کند. اگر کاربری زیر سن قانونی در کشور محل زندگی‌اش است، باید با اطلاع و نظارت والدین یا قیم قانونی از خدمات استفاده کند و اطلاعات تماس خود را ثبت نکند.</p>
+                <p>اگر متوجه شدیم اطلاعاتی از کودک بدون رضایت قانونی دریافت کرده‌ایم، اقدامات مناسب برای حذف یا محافظت از آن اطلاعات انجام می‌شود. والدین یا قیم می‌توانند از طریق فرم ارتباط با ما درخواست بررسی کنند.</p>
+            </section>
+
+            <section class="policies-section" id="third-parties" aria-labelledby="third-parties-title">
+                <span class="policies-section__number" aria-hidden="true">۰۹</span>
+                <h2 id="third-parties-title">خدمات و پیوندهای شخص ثالث</h2>
+                <p>وب‌سایت ممکن است به شبکه‌های اجتماعی، سرویس‌های میزبان محتوا یا منابع خارجی پیوند دهد. این پیوندها برای راحتی شما ارائه می‌شوند و به معنای تأیید یا مسئولیت محتوای آن شخص ثالث نیست.</p>
+                <p>هنگام ورود به یک وب‌سایت بیرونی، سیاست حریم خصوصی و شرایط استفاده همان سرویس را بررسی کنید. استفاده از خدمات شخص ثالث تابع قوانین و کنترل همان ارائه‌دهنده است.</p>
+            </section>
+
+            <section class="policies-section" id="changes-contact" aria-labelledby="changes-contact-title">
+                <span class="policies-section__number" aria-hidden="true">۱۰</span>
+                <h2 id="changes-contact-title">تغییر سیاست‌ها و تماس با ما</h2>
+                <p>سیاست‌ها ممکن است برای هماهنگی با تغییرات خدمات، الزامات قانونی یا بهبود امنیت به‌روزرسانی شوند. نسخه جدید در همین صفحه منتشر می‌شود و تاریخ آخرین تغییر در بالای صفحه نمایش داده می‌شود. ادامه استفاده پس از انتشار تغییرات به معنای پذیرش نسخه به‌روزشده است.</p>
+                <p>برای پرسش، پیشنهاد، درخواست حریم خصوصی یا گزارش مشکل، از <a href="/contact-us">صفحه ارتباط با ما</a> استفاده کنید. هنگام ارسال پیام، موضوع را دقیق انتخاب کنید و اطلاعات حساس مانند رمز عبور را در پیام ارسال نکنید.</p>
+                <div class="policies-contact-card">
+                    <div>
+                        <span>پاسخ‌گویی و پشتیبانی</span>
+                        <h3>سؤالی درباره سیاست‌ها دارید؟</h3>
+                        <p>پیام شما از طریق فرم امن وب‌سایت به تیم پشتیبانی می‌رسد.</p>
+                    </div>
+                    <a href="/contact-us">ارتباط با ما <span aria-hidden="true">←</span></a>
+                </div>
+            </section>
+
+            <p class="policies-end"><a href="#policies-title">بازگشت به آغاز صفحه</a></p>
+        </div>
+    </div>
+
+    <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org",
+          "@@type": "WebPage",
+          "name": "قوانین و سیاست‌های وب‌سایت روح سئول",
+          "description": "شرایط استفاده، حریم خصوصی، کوکی‌ها، حقوق مالکیت فکری و راهنمای گزارش تخلف در روح سئول.",
+          "inLanguage": "fa-IR",
+          "dateModified": "2026-11-26",
+          "breadcrumb": {
+            "@@type": "BreadcrumbList",
+            "itemListElement": [
+              { "@@type": "ListItem", "position": 1, "name": "خانه", "item": "/" },
+              { "@@type": "ListItem", "position": 2, "name": "قوانین و سیاست‌ها" }
+            ]
+          }
+        }
+    </script>
+</article>

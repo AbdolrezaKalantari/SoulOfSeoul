@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Application/">
+    <Project Path="SoulOfSeoul.Application/SoulOfSeoul.Application.csproj" />
+  </Folder>
+  <Folder Name="/Domain/">
+    <Project Path="SoulOfSeoul.Domain/SoulOfSeoul.Domain.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <Project Path="SoulOfSeoul.Infrastructure/SoulOfSeoul.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/Presentation/">
+    <Project Path="SoulOfSeoul.WebApp/SoulOfSeoul.WebApp.csproj" />
+  </Folder>
+</Solution>

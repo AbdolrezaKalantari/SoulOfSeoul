@@ -1,0 +1,145 @@
+﻿@using SoulOfSeoul.Application.DTOs.Artist
+@model ArtistListDto
+@{
+    ViewData["Title"] = "لیست هنرمندان";
+    var start = Math.Max(1, Model.Page - 2);
+    var end = Math.Min(Model.TotalPages, Model.Page + 2);
+}
+
+<div class="page-header">
+    <div>
+        <h1>لیست هنرمندان</h1>
+        <p class="page-subtitle">مجموع: @Model.TotalCount هنرمند</p>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">+ ثبت هنرمند جدید</a>
+</div>
+
+@if (ViewData["Error"] is string errorMessage)
+{
+    <div class="alert alert-danger">@errorMessage</div>
+}
+
+@if (ViewData["Success"] is string successMessage)
+{
+    <div class="alert alert-success">@successMessage</div>
+}
+
+@if (ViewData["Warning"] is string warningMessage)
+{
+    <div class="alert alert-warning">@warningMessage</div>
+}
+
+@if (!Model.Items.Any())
+{
+    <div class="card card-body empty-state">
+        <p>هنوز هنرمندی ثبت نشده است.</p>
+        <a asp-action="Create" class="btn btn-primary">ثبت اولین هنرمند</a>
+    </div>
+}
+else
+{
+    <div class="card table-wrap table-wrapper">
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>تصویر</th>
+                    <th>نام</th>
+                    <th>نام فارسی</th>
+                    <th>کشور</th>
+                    <th>نوع</th>
+                    <th>دنبال‌کننده</th>
+                    <th>وضعیت</th>
+                    <th>تاریخ ثبت</th>
+                    <th>عملیات</th>
+                </tr>
+            </thead>
+            <tbody>
+                @{
+                    var rowNumber = (Model.Page - 1) * Model.PageSize;
+                }
+                @foreach (var artist in Model.Items)
+                {
+                    rowNumber++;
+                    <tr>
+                        <td>@rowNumber</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(artist.ProfileImagePath))
+                            {
+                                <img src="@artist.ProfileImagePath" alt="@artist.Name" class="thumb" />
+                            }
+                            else
+                            {
+                                <div class="thumb thumb-placeholder">@artist.Name.FirstOrDefault()</div>
+                            }
+                        </td>
+                        <td>
+                            <div class="cell-title">@artist.Name</div>
+                            <div class="cell-sub artist-slug" dir="ltr">@artist.Slug</div>
+                        </td>
+                        <td>@artist.NameFa</td>
+                        <td>@artist.Country</td>
+                        <td>@artist.ArtistType</td>
+                        <td>@artist.FollowersCount.ToString("N0")</td>
+                        <td>
+                            @if (artist.IsActive)
+                            {
+                                <span class="badge badge-success">فعال</span>
+                            }
+                            else
+                            {
+                                <span class="badge badge-muted">غیرفعال</span>
+                            }
+                        </td>
+                        <td>@artist.CreatedAt.ToShamsi(withTime: true)</td>
+                        <td class="actions-cell">
+                            <div class="actions">
+                                <a asp-action="Edit" asp-route-id="@artist.Id" class="btn btn-outline btn-sm btn-action btn-action-edit">ویرایش</a>
+                                <form asp-action="Delete" asp-route-id="@artist.Id" method="post" class="inline-form"
+                                      data-confirm="آیا از حذف «@artist.Name» مطمئن هستید؟ اگر آلبوم داشته باشد فقط غیرفعال می‌شود.">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-danger btn-sm btn-action btn-action-delete">حذف</button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (Model.TotalPages > 1)
+    {
+        <nav class="pagination" aria-label="صفحه‌بندی">
+            @if (Model.HasPrevious)
+            {
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page - 1)" asp-route-pageSize="@Model.PageSize">قبلی</a>
+            }
+            else
+            {
+                <span class="page-link disabled">قبلی</span>
+            }
+
+            @for (var p = start; p <= end; p++)
+            {
+                @if (p == Model.Page)
+                {
+                    <span class="page-link active">@p</span>
+                }
+                else
+                {
+                    <a class="page-link" asp-action="Index" asp-route-page="@p" asp-route-pageSize="@Model.PageSize">@p</a>
+                }
+            }
+
+            @if (Model.HasNext)
+            {
+                <a class="page-link" asp-action="Index" asp-route-page="@(Model.Page + 1)" asp-route-pageSize="@Model.PageSize">بعدی</a>
+            }
+            else
+            {
+                <span class="page-link disabled">بعدی</span>
+            }
+        </nav>
+    }
+}

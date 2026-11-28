@@ -1,0 +1,46 @@
+<div class="ap" id="musicPlayer" role="region" aria-label="پخش‌کننده موسیقی" hidden>
+    <audio id="audio" preload="none"></audio>
+
+    <div class="ap__progress" aria-hidden="true"><span id="apFill"></span></div>
+
+    <div class="ap__info">
+        <div class="ap__cover" id="apCover"><span aria-hidden="true">♪</span></div>
+        <div class="ap__text">
+            <div class="ap__title" id="apTitle"></div>
+            <div class="ap__sub" id="apSub"></div>
+        </div>
+    </div>
+
+    <div class="ap__controls">
+        <button type="button" id="apPrev" class="ap__btn" aria-label="قبلی">
+            <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zM9.5 12 18 6v12z" /></svg>
+        </button>
+        <button type="button" id="apToggle" class="ap__btn ap__btn--main" aria-label="پخش/توقف">
+            <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+        </button>
+        <button type="button" id="apNext" class="ap__btn" aria-label="بعدی">
+            <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zM6 18V6l8.5 6z" /></svg>
+        </button>
+        <button type="button" id="apClose" class="ap__btn ap__btn--close" aria-label="بستن پخش‌کننده" title="بستن">
+            <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" /></svg>
+        </button>
+    </div>
+
+    <div class="ap__bar">
+        <span id="apCur" dir="ltr">0:00</span>
+        <input type="range" id="apSeek" min="0" max="100" value="0" step="0.1" dir="ltr" aria-label="نوار پیشرفت" />
+        <span id="apDur" dir="ltr">0:00</span>
+    </div>
+</div>
+
+<div class="lm" id="lyricsModal" hidden>
+    <div class="lm__backdrop" data-close></div>
+    <div class="lm__dialog" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+        <header class="lm__head">
+            <h3 id="lmTitle"></h3>
+            <button type="button" class="lm__close" data-close aria-label="بستن">×</button>
+        </header>
+        <div class="lm__body" id="lmBody" tabindex="0"></div>
+    </div>
+</div>

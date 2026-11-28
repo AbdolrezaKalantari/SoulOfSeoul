@@ -1,0 +1,11 @@
+@using SoulOfSeoul.Application.DTOs.Album
+@model IReadOnlyList<HomeAlbumDto>
+
+@{
+    ViewData["AlbumSectionId"] = "koreanAlbums";
+    ViewData["AlbumSectionEyebrow"] = "موسیقی کره";
+    ViewData["AlbumSectionTitle"] = "آلبوم‌های کره‌ای";
+    ViewData["AlbumSectionDescription"] = "از کی‌پاپ تا مستقل‌ترین صدای کره؛ تازه‌های این کشور را بشناسید.";
+}
+
+@await Html.PartialAsync("_HomeAlbumCollection", Model, ViewData)

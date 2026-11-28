@@ -1,0 +1,133 @@
+﻿@using SoulOfSeoul.Application.DTOs.Contact
+@using SoulOfSeoul.Domain.Emuns
+@model PagedResult<ContactListItemDto>
+@{
+    ViewData["Title"] = "پیام های کاربران";
+    ViewData["ActiveMenu"] = "contacts";
+    Layout = "_AdminLayout";
+
+    var currentStatus = ViewData["Status"] as ContactMessageStatus?;
+
+    string StatusText(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "جدید",
+        ContactMessageStatus.Read => "خوانده‌شده",
+        ContactMessageStatus.Replied => "پاسخ‌داده‌شده",
+        _ => "-"
+    };
+
+    string StatusBadge(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "badge-warning",
+        ContactMessageStatus.Read => "badge-info",
+        ContactMessageStatus.Replied => "badge-success",
+        _ => ""
+    };
+
+    string FilterCls(ContactMessageStatus? s) => currentStatus == s ? "btn-primary" : "btn-outline";
+}
+
+<div class="page-header">
+    <h1>پیامهای کاربران</h1>
+    <div class="header-actions">
+        <span class="stat-label">مجموع: @Model.TotalCount</span>
+
+        <form asp-action="DeleteAllReplied" method="post"
+              data-confirm="همه پیامهای پاسخ داده شده حذف شوند؟ این عمل قابل بازگشت نیست.">
+            @Html.AntiForgeryToken()
+            <button type="submit" class="btn btn-sm btn-danger">
+                <i class="bi bi-trash"></i> حذف پاسخ داده شده ها
+            </button>
+        </form>
+    </div>
+</div>
+
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+
+<!-- فیلتر وضعیت -->
+<div class="filter-actions">
+    <a class="btn btn-sm @FilterCls(null)" asp-action="Index">همه</a>
+    <a class="btn btn-sm @FilterCls(ContactMessageStatus.New)" asp-action="Index" asp-route-status="@((int)ContactMessageStatus.New)">جدید</a>
+    <a class="btn btn-sm @FilterCls(ContactMessageStatus.Read)" asp-action="Index" asp-route-status="@((int)ContactMessageStatus.Read)">خوانده‌شده</a>
+    <a class="btn btn-sm @FilterCls(ContactMessageStatus.Replied)" asp-action="Index" asp-route-status="@((int)ContactMessageStatus.Replied)">پاسخ‌داده‌شده</a>
+</div>
+
+<div class="card">
+    <div class="card-body table-wrap">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="empty-state">پیامی برای نمایش وجود ندارد.</div>
+        }
+        else
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>فرستنده</th>
+                        <th>ایمیل</th>
+                        <th>موضوع</th>
+                        <th>خلاصه پیام</th>
+                        <th>تاریخ</th>
+                        <th>وضعیت</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>@item.SenderName</td>
+                            <td>@item.SenderEmail</td>
+                            <td>@item.Subject</td>
+                            <td>@item.Preview</td>
+                            <td>@item.CreateAt.ToLocalTime().ToString("yyyy/MM/dd HH:mm")</td>
+                            <td><span class="badge @StatusBadge(item.Status)">@StatusText(item.Status)</span></td>
+                            <td>
+                                <a class="btn btn-sm btn-outline" asp-action="Details" asp-route-id="@item.Id">
+                                    <i class="bi bi-eye"></i> مشاهده
+                                </a>
+
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+<!-- صفحه‌بندی -->
+@if (Model.TotalPages > 1)
+{
+    <div class="pagination">
+        @if (Model.HasPrevious)
+        {
+            <a class="btn btn-sm btn-outline" asp-action="Index"
+               asp-route-page="@(Model.PageNumber - 1)"
+               asp-route-status="@(currentStatus.HasValue ? (int?)currentStatus.Value : null)">
+                <i class="bi bi-chevron-right"></i> قبلی
+            </a>
+        }
+
+        <span class="stat-label">صفحه @Model.PageNumber از @Model.TotalPages</span>
+
+        @if (Model.HasNext)
+        {
+            <a class="btn btn-sm btn-outline" asp-action="Index"
+               asp-route-page="@(Model.PageNumber + 1)"
+               asp-route-status="@(currentStatus.HasValue ? (int?)currentStatus.Value : null)">
+                بعدی <i class="bi bi-chevron-left"></i>
+            </a>
+        }
+    </div>
+}

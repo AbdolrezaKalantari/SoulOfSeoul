@@ -1,0 +1,72 @@
+@using SoulOfSeoul.Application.DTOs.Album
+@model IReadOnlyList<HomeAlbumDto>
+
+@{
+    var sectionId = ViewData["AlbumSectionId"] as string ?? "homeAlbums";
+    var eyebrow = ViewData["AlbumSectionEyebrow"] as string ?? "آلبوم‌ها";
+    var sectionTitle = ViewData["AlbumSectionTitle"] as string ?? "آلبوم‌های منتخب";
+    var description = ViewData["AlbumSectionDescription"] as string ?? string.Empty;
+}
+
+<section class="home-albums" id="@sectionId" dir="rtl" aria-labelledby="@(sectionId)Title">
+    <div class="site-container home-albums__inner">
+        <header class="home-albums__head">
+            <div class="home-albums__heading">
+                <span class="home-albums__eyebrow">@eyebrow</span>
+                <h2 class="home-albums__title" id="@(sectionId)Title">@sectionTitle</h2>
+                @if (!string.IsNullOrWhiteSpace(description))
+                {
+                    <p class="home-albums__description">@description</p>
+                }
+            </div>
+            <a class="home-albums__all" href="/albums">
+                همه آلبوم‌ها
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+            </a>
+        </header>
+
+        <div class="home-albums__grid">
+            @foreach (var album in Model)
+            {
+                var title = string.IsNullOrWhiteSpace(album.TitleFa) ? album.Title : album.TitleFa;
+                var artist = string.IsNullOrWhiteSpace(album.ArtistNameFa) ? album.ArtistName : album.ArtistNameFa;
+
+                <article class="home-album-card">
+                    <a class="home-album-card__link" href="/albums/@album.Slug" aria-label="مشاهده آلبوم @title">
+                        <div class="home-album-card__cover">
+                            @if (!string.IsNullOrWhiteSpace(album.CoverImagePath))
+                            {
+                                <img src="@album.CoverImagePath" alt="کاور @title" width="400" height="400" loading="lazy" decoding="async" />
+                            }
+                            else
+                            {
+                                <span class="home-album-card__placeholder" aria-hidden="true">♫</span>
+                            }
+
+                            @if (!string.IsNullOrWhiteSpace(album.TypeTitle))
+                            {
+                                <span class="home-album-card__type">@album.TypeTitle</span>
+                            }
+
+                            <span class="home-album-card__arrow" aria-hidden="true">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+                            </span>
+                        </div>
+
+                        <div class="home-album-card__body">
+                            <span class="home-album-card__artist">@artist</span>
+                            <h3 class="home-album-card__title">@title</h3>
+                            <div class="home-album-card__meta">
+                                <span class="home-album-card__year">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg>
+                                    @album.ReleaseYear
+                                </span>
+                                <span class="home-album-card__view">مشاهده آلبوم</span>
+                            </div>
+                        </div>
+                    </a>
+                </article>
+            }
+        </div>
+    </div>
+</section>

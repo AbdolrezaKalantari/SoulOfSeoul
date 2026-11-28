@@ -1,0 +1,156 @@
+﻿@using SoulOfSeoul.Application.DTOs.Album
+@model AlbumListPageDto
+@{
+    ViewData["Title"] = "آلبوم‌ها";
+    ViewData["Description"] = "آلبوم‌ها و مینی‌آلبوم‌های هنرمندان موسیقی آسیای شرقی از کره، ژاپن و چین را کشف کنید.";
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/artists.css" data-page-style asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/albums.css" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/artists.min.css" data-page-style asp-append-version="true" />
+        <link rel="stylesheet" href="~/css/albums.min.css" data-page-style asp-append-version="true" />
+    </environment>
+}
+
+<section class="artists-hero" id="albumsHero" aria-labelledby="albumsHeroTitle">
+    <div class="site-container artists-hero__inner">
+        <div class="artists-hero__content">
+            <span class="artists-hero__badge">آلبوم‌های موسیقی آسیا</span>
+            <h1 class="artists-hero__title" id="albumsHeroTitle">آلبوم‌های موسیقی آسیای شرقی را کشف کنید</h1>
+            <p class="artists-hero__subtitle">
+                عنوان آلبوم یا نام هنرمند را جستجو کنید و از مینی‌آلبوم تا پروژه‌های کامل، آثار مورد علاقه‌تان را پیدا کنید.
+            </p>
+        </div>
+
+        <form class="search-bar artists-hero__search" role="search" data-prevent-submit>
+            <svg class="search-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <label class="visually-hidden" for="albumSearch">جستجوی نام آلبوم یا هنرمند</label>
+            <input type="search" id="albumSearch" name="q" placeholder="جست‌وجوی نام آلبوم یا هنرمند..." autocomplete="off" inputmode="search" aria-controls="albumsGrid" />
+        </form>
+    </div>
+</section>
+
+<section class="filter-bar" aria-label="فیلتر آلبوم‌ها">
+    <div class="site-container filter-bar__inner">
+
+        <div class="filter-toolbar">
+            <!-- نوع آلبوم -->
+            <div class="filter-chips" role="group" aria-label="نوع آلبوم">
+                <button class="chip is-active" data-group="type" data-value="all" type="button">همه</button>
+                @foreach (var t in Model.Types)
+                {
+                    <button class="chip" data-group="type" data-value="@((int)t.Value)" type="button">@t.Title</button>
+                }
+            </div>
+
+            <div class="filter-tools">
+                <label class="filter-field">
+                    <span class="filter-field__label">سال انتشار</span>
+                    <select id="yearFilter">
+                        <option value="">همه سال‌ها</option>
+                        @foreach (var y in Model.Years)
+                        {
+                            <option value="@y">@y</option>
+                        }
+                    </select>
+                </label>
+
+                <label class="filter-field">
+                    <span class="filter-field__label">مرتب‌سازی</span>
+                    <select id="sortSelect">
+                        <option value="newest">جدیدترین</option>
+                        <option value="oldest">قدیمی‌ترین</option>
+                        <option value="title-asc">عنوان (الف تا ی)</option>
+                        <option value="title-desc">عنوان (ی تا الف)</option>
+                    </select>
+                </label>
+
+                <button class="filter-reset" id="resetFilters" type="button" hidden>پاک کردن فیلترها</button>
+
+                <p class="filter-summary" aria-live="polite">
+                    <span id="resultCount">@Model.Albums.Count</span> آلبوم
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="site-container artists-section">
+    <h2 class="visually-hidden">فهرست آلبوم‌ها</h2>
+
+    <div class="albums-grid" id="albumsGrid">
+        @for (var i = 0; i < Model.Albums.Count; i++)
+        {
+            var a = Model.Albums[i];
+            var title = a.TitleFa ?? a.Title;
+            var artistName = a.ArtistNameFa ?? a.ArtistName;
+            var albumUrl = $"/albums/{a.Slug}";
+            var artistUrl = $"/artists/{a.ArtistSlug}";
+            var search = $"{a.Title} {a.TitleFa} {a.ArtistName} {a.ArtistNameFa}".ToLowerInvariant();
+
+            <article class="album-card"
+                     data-type="@((int)a.Type)"
+                     data-year="@a.ReleaseYear"
+                     data-title="@title"
+                     data-search="@search"
+                     data-released="@a.ReleaseDate.ToString("yyyy-MM-dd")">
+
+                <a class="album-card__media" href="@albumUrl" aria-label="@title">
+                    @if (!string.IsNullOrWhiteSpace(a.CoverImagePath))
+                    {
+                        <img src="@a.CoverImagePath" alt="کاور @title" width="400" height="400"
+                             decoding="async" loading="@(i < 4 ? "eager" : "lazy")" />
+                    }
+                    else
+                    {
+                        <div class="album-card__placeholder" aria-hidden="true">♫</div>
+                    }
+
+                    <span class="album-card__type"><i class="album-card__dot"></i>@a.TypeTitle</span>
+
+                    <span class="album-card__overlay" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                        مشاهده آلبوم
+                    </span>
+                </a>
+
+                <div class="album-card__body">
+                    <h3 class="album-card__title">
+                        <a href="@albumUrl">@title</a>
+                    </h3>
+                    @if (!string.IsNullOrWhiteSpace(a.TitleFa) && a.Title != a.TitleFa)
+                    {
+                        <p class="album-card__en" dir="ltr">@a.Title</p>
+                    }
+                    <p class="album-card__artist">
+                        <a href="@artistUrl">@artistName</a>
+                    </p>
+                </div>
+
+                <div class="album-card__footer">
+                    <span class="album-card__stat" title="سال انتشار" dir="ltr">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" />
+                            <path d="M16 2v4M8 2v4M3 10h18" />
+                        </svg>
+                        @a.ReleaseYear
+                    </span>
+                </div>
+            </article>
+        }
+    </div>
+
+    <div class="artists-empty" id="albumsEmpty" @(Model.Albums.Count == 0 ? "" : "hidden")>
+        <p>آلبومی با این فیلترها پیدا نشد.</p>
+    </div>
+</section>

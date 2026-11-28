@@ -1,0 +1,11 @@
+@using SoulOfSeoul.Application.DTOs.Album
+@model IReadOnlyList<HomeAlbumDto>
+
+@{
+    ViewData["AlbumSectionId"] = "chineseAlbums";
+    ViewData["AlbumSectionEyebrow"] = "موسیقی چین";
+    ViewData["AlbumSectionTitle"] = "آلبوم‌های چینی";
+    ViewData["AlbumSectionDescription"] = "روندهای تازه موسیقی چین و آهنگ‌های پرطرفدار این کشور را کشف کنید.";
+}
+
+@await Html.PartialAsync("_HomeAlbumCollection", Model, ViewData)

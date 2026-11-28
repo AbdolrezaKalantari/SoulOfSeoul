@@ -1,0 +1,93 @@
+﻿@model SoulOfSeoul.Application.DTOs.Story.CreateStoryDto
+@{
+    ViewData["Title"] = "ایجاد استوری";
+}
+
+<div class="story-form-wrapper">
+    <div class="card story-card">
+
+        <div class="card-header story-card-header">
+            <h3>ایجاد استوری جدید</h3>
+            <p>تصویر کاور و فایل محتوا را انتخاب کنید. استوری پس از ۲۴ ساعت به‌صورت خودکار منقضی می‌شود.</p>
+        </div>
+
+        <div class="card-body">
+            <div asp-validation-summary="ModelOnly" class="alert alert-error sf-alert"></div>
+
+            <form asp-area="Admin" asp-controller="Story" asp-action="Create" method="post" enctype="multipart/form-data">
+
+                <div class="form-group sf-group">
+                    <label asp-for="Title" class="sf-label">
+                        عنوان <span class="sf-required">*</span>
+                    </label>
+                    <input asp-for="Title" class="form-control sf-input" placeholder="مثلاً: تور گردشگری سئول" maxlength="100" autocomplete="off" />
+                    <span asp-validation-for="Title" class="sf-error"></span>
+                </div>
+
+                <div class="form-group sf-group">
+                    <label asp-for="Description" class="sf-label">توضیحات</label>
+                    <textarea asp-for="Description" class="form-control sf-textarea" maxlength="500" placeholder="توضیح کوتاه درباره‌ی استوری (اختیاری)"></textarea>
+                    <span class="sf-counter" id="descCounter">۰ / ۵۰۰</span>
+                    <span asp-validation-for="Description" class="sf-error"></span>
+                </div>
+
+                <div class="form-group sf-group">
+                    <label asp-for="CoverFile" class="sf-label">
+                        تصویر کاور <span class="sf-required">*</span>
+                    </label>
+                    <div class="sf-file">
+                        <input asp-for="CoverFile" type="file" accept="image/*" data-file-target="coverName" />
+                        <div class="sf-file-title">برای انتخاب تصویر کلیک کنید</div>
+                        <div class="sf-hint">JPG / PNG / WEBP — حداکثر ۲ مگابایت</div>
+                        <div class="sf-file-name" id="coverName"></div>
+                    </div>
+                    <span asp-validation-for="CoverFile" class="sf-error"></span>
+                </div>
+
+                <div class="form-group sf-group">
+                    <label asp-for="ContentFile" class="sf-label">
+                        فایل محتوا <span class="sf-required">*</span>
+                    </label>
+                    <div class="sf-file">
+                        <input asp-for="ContentFile" type="file" accept="image/*,video/mp4,video/webm" data-file-target="contentName" />
+                        <div class="sf-file-title">برای انتخاب فایل کلیک کنید</div>
+                        <div class="sf-hint">تصویر تا ۵ مگابایت، ویدیو (MP4 / WEBM) تا ۵۰ مگابایت</div>
+                        <div class="sf-file-name" id="contentName"></div>
+                    </div>
+                    <span asp-validation-for="ContentFile" class="sf-error"></span>
+                </div>
+
+                <div class="sf-switch-row">
+                    <div>
+                        <div class="sf-switch-title">ویدیو است</div>
+                        <div class="sf-switch-desc">اگر فایل محتوا ویدیو است، این گزینه را فعال کنید.</div>
+                    </div>
+                    <label class="sf-switch">
+                        <input asp-for="IsVideo" type="checkbox" aria-label="ویدیو است" />
+                        <span class="sf-slider"></span>
+                    </label>
+                </div>
+
+                <div class="sf-switch-row">
+                    <div>
+                        <div class="sf-switch-title">فعال باشد</div>
+                        <div class="sf-switch-desc">استوری بلافاصله پس از ذخیره نمایش داده شود.</div>
+                    </div>
+                    <label class="sf-switch">
+                        <input asp-for="IsActive" type="checkbox" aria-label="فعال باشد" />
+                        <span class="sf-slider"></span>
+                    </label>
+                </div>
+
+                <div class="form-actions sf-actions">
+                    <button type="submit" class="btn btn-primary sf-btn sf-btn-primary">ذخیره استوری</button>
+                    <a asp-action="Index" class="btn btn-outline sf-btn sf-btn-ghost">انصراف</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

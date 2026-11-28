@@ -1,0 +1,86 @@
+﻿@using SoulOfSeoul.Application.DTOs.Contact
+@using SoulOfSeoul.Domain.Emuns
+@model ContactDetailDto
+@{
+    ViewData["Title"] = "جزئیات پیام";
+    ViewData["ActiveMenu"] = "contacts";
+    Layout = "_AdminLayout";
+
+    string StatusText(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "جدید",
+        ContactMessageStatus.Read => "خوانده‌شده",
+        ContactMessageStatus.Replied => "پاسخ‌داده‌شده",
+        _ => "-"
+    };
+
+    string StatusBadge(ContactMessageStatus s) => s switch
+    {
+        ContactMessageStatus.New => "badge-warning",
+        ContactMessageStatus.Read => "badge-info",
+        ContactMessageStatus.Replied => "badge-success",
+        _ => ""
+    };
+}
+
+<div class="page-header">
+    <h1>جزئیات پیام</h1>
+    <a class="btn btn-sm btn-outline" asp-action="Index"><i class="bi bi-arrow-right"></i> بازگشت به لیست</a>
+</div>
+
+@if (TempData["Error"] is string err)
+{
+    <div class="alert alert-danger">@err</div>
+}
+@if (TempData["Success"] is string ok)
+{
+    <div class="alert alert-success">@ok</div>
+}
+
+<div class="card">
+    <div class="card-body">
+        <table class="table detail-table">
+            <tbody>
+                <tr><th>فرستنده</th><td>@Model.SenderName</td></tr>
+                <tr><th>ایمیل</th><td>@Model.SenderEmail</td></tr>
+                <tr><th>موضوع</th><td>@Model.Subject</td></tr>
+                <tr><th>تاریخ ارسال</th><td>@Model.CreateAt.ToShamsi(withTime: true)</td></tr>
+                <tr><th>وضعیت</th><td><span class="badge @StatusBadge(Model.Status)">@StatusText(Model.Status)</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="card stacked-card">
+    <div class="card-header"><h3>متن پیام</h3></div>
+    <div class="card-body message-text">@Model.TextMessage</div>
+</div>
+
+@if (!string.IsNullOrWhiteSpace(Model.AdminReply))
+{
+    <div class="card stacked-card">
+        <div class="card-header">
+            <h3>پاسخ شما</h3>
+            <span class="stat-label">@Model.ReplyAt.ToShamsi(withTime: true)</span>
+        </div>
+        <div class="card-body message-text">@Model.AdminReply</div>
+    </div>
+}
+
+<div class="card stacked-card">
+    <div class="card-header"><h3>@(string.IsNullOrWhiteSpace(Model.AdminReply) ? "ثبت پاسخ" : "ویرایش پاسخ")</h3></div>
+    <div class="card-body">
+        <form asp-action="Reply" method="post">
+            <input type="hidden" name="Id" value="@Model.Id" />
+
+            <div class="form-group">
+                <label for="Reply">متن پاسخ</label>
+                <textarea id="Reply" name="Reply" class="form-control" rows="6" maxlength="4000" required>@Model.AdminReply</textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                <i class="bi bi-send"></i> ثبت پاسخ
+            </button>
+        </form>
+    </div>
+</div>

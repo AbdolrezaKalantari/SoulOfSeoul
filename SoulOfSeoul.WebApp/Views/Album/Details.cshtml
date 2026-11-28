@@ -1,0 +1,192 @@
+﻿@using SoulOfSeoul.Application.DTOs.Album
+@model AlbumDetailsDto
+@{
+    var title = string.IsNullOrWhiteSpace(Model.TitleFa) ? Model.Title : Model.TitleFa;
+    var artistName = string.IsNullOrWhiteSpace(Model.Artist.NameFa) ? Model.Artist.Name : Model.Artist.NameFa;
+    var artistUrl = $"/artists/{Model.Artist.Slug}";
+    ViewData["Title"] = title;
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/album-details.css" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/album-details.min.css" data-page-style asp-append-version="true" />
+    </environment>
+}
+
+<main class="ad" dir="rtl" lang="fa">
+
+    <!-- ========== هیرو ========== -->
+    <section class="ad-hero">
+        <div class="ad-hero__bg" aria-hidden="true">
+            @if (!string.IsNullOrWhiteSpace(Model.CoverImagePath))
+            {
+                <span class="ad-hero__cover" style="background-image:url('@Model.CoverImagePath')"></span>
+            }
+            <span class="ad-hero__blob ad-hero__blob--1"></span>
+            <span class="ad-hero__blob ad-hero__blob--2"></span>
+            <span class="ad-hero__blob ad-hero__blob--3"></span>
+        </div>
+
+        <div class="ad-hero__inner">
+            <nav class="ad-crumbs" aria-label="مسیر صفحه">
+                <a href="/albums">آلبوم‌ها</a>
+                <span aria-hidden="true">‹</span>
+                <span>@title</span>
+            </nav>
+
+            <div class="ad-hero__grid">
+                <div class="ad-info">
+                    <span class="ad-badge">@Model.TypeTitle</span>
+                    <h1 class="ad-title">@title</h1>
+                    @if (!string.IsNullOrWhiteSpace(Model.TitleFa))
+                    {
+                        <p class="ad-subtitle" dir="ltr">@Model.Title</p>
+                    }
+
+                    <a class="ad-artist-chip" href="@artistUrl" target="_blank" rel="noopener">
+                        @if (!string.IsNullOrWhiteSpace(Model.Artist.ImagePath))
+                        {
+                            <img src="@Model.Artist.ImagePath" alt="" />
+                        }
+                        <span>@artistName</span>
+                    </a>
+
+                    <dl class="ad-stats">
+                        <div class="ad-stat">
+                            <span class="ad-stat__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="16" rx="3" /><path d="M3 9.5h18M8 2.5v4M16 2.5v4" /></svg>
+                            </span>
+                            <div>
+                                <dt>سال انتشار</dt>
+                                <dd>@Model.ReleaseYear.ToString("0")</dd>
+                            </div>
+                        </div>
+                        <div class="ad-stat">
+                            <span class="ad-stat__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></svg>
+                            </span>
+                            <div>
+                                <dt>تعداد ترک</dt>
+                                <dd>@Model.TrackCount.ToString("N0")</dd>
+                            </div>
+                        </div>
+                        <div class="ad-stat">
+                            <span class="ad-stat__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="3" /><path d="M12 3v0" /></svg>
+                            </span>
+                            <div>
+                                <dt>نوع</dt>
+                                <dd>@Model.TypeTitle</dd>
+                            </div>
+                        </div>
+                    </dl>
+                </div>
+
+                <figure class="ad-cover">
+                    @if (!string.IsNullOrWhiteSpace(Model.CoverImagePath))
+                    {
+                        <img src="@Model.CoverImagePath" alt="کاور آلبوم @title" />
+                    }
+                    else
+                    {
+                        <div class="ad-cover__placeholder" aria-hidden="true">♪</div>
+                    }
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== محتوا ========== -->
+    <div class="ad-content">
+
+        <aside class="ad-side">
+            <section class="ad-artist" aria-labelledby="artistTitle">
+                <h2 id="artistTitle" class="ad-artist__heading">درباره هنرمند</h2>
+
+                <div class="ad-artist__avatar">
+                    @if (!string.IsNullOrWhiteSpace(Model.Artist.ImagePath))
+                    {
+                        <img src="@Model.Artist.ImagePath" alt="@artistName" />
+                    }
+                    else
+                    {
+                        <span aria-hidden="true">♪</span>
+                    }
+                </div>
+
+                <h3 class="ad-artist__name">@artistName</h3>
+                @if (!string.IsNullOrWhiteSpace(Model.Artist.NameFa))
+                {
+                    <p class="ad-artist__en" dir="ltr">@Model.Artist.Name</p>
+                }
+
+                <a class="ad-artist__btn" href="@artistUrl" target="_blank" rel="noopener">
+                    مشاهده پروفایل هنرمند
+                    <span aria-hidden="true">←</span>
+                </a>
+            </section>
+        </aside>
+
+        <div class="ad-main">
+            @if (!string.IsNullOrWhiteSpace(Model.Description))
+            {
+                <section class="ad-card">
+                    <h2 class="ad-card__title">درباره آلبوم</h2>
+                    <p class="ad-desc">@Model.Description</p>
+                </section>
+            }
+
+            <section class="ad-card" aria-labelledby="tracksTitle">
+                <div class="ad-card__head">
+                    <h2 id="tracksTitle" class="ad-card__title">فهرست ترک‌ها</h2>
+                    <span class="ad-count">@Model.TrackCount.ToString("N0") ترک</span>
+                </div>
+
+                @if (Model.Tracks.Count == 0)
+                {
+                    <div class="ad-empty">
+                        <span aria-hidden="true">♪</span>
+                        <p>هنوز ترکی برای این آلبوم ثبت نشده است.</p>
+                    </div>
+                }
+                else
+                {
+                    <ol class="ad-tracks" id="trackList" data-track-list data-album="@title" data-artist="@artistName" data-cover="@Model.CoverImagePath">
+                        @foreach (var t in Model.Tracks)
+                        {
+                            <li class="ad-track" data-id="@t.Id" data-title="@t.Title" data-track-src="@t.AudioUrl">
+                                <button type="button" class="ad-track__play" data-track-play aria-label="پخش @t.Title">
+                                    <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+                                    <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
+                                </button>
+                                <span class="ad-track__no">@t.Number.ToString("0")</span>
+                                <span class="ad-track__title">@t.Title</span>
+                                <span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>
+                                <span class="ad-track__actions">
+                                    <a class="ad-act" href="/tracks/@t.Id/download" download title="دانلود" aria-label="دانلود @t.Title">
+                                        <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 20h14" /></svg>
+                                    </a>
+                                    @if (!string.IsNullOrWhiteSpace(t.Lyrics))
+                                    {
+                                        <button type="button" class="ad-act ad-lyrics-btn" data-track-lyrics title="متن ترانه" aria-label="متن ترانه @t.Title">
+                                            <svg viewBox="0 0 24 24"><path d="M5 4h14v16H5zM8 9h8M8 13h8M8 17h5" /></svg>
+                                        </button>
+                                        <template class="ad-track__lyrics" data-track-lyrics-template>@t.Lyrics</template>
+                                    }
+                                </span>
+
+                                <span class="ad-track__dur" dir="ltr">@t.Duration</span>
+                            </li>
+
+                        }
+                    </ol>
+
+                }
+            </section>
+        </div>
+    </div>
+
+</main>

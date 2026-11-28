@@ -1,0 +1,357 @@
+/* نوار سرتاسری برجسته با افکت سه‌بعدی و رنگ‌های تم */
+.stories-bar-section {
+    width: calc(100% - 48px); /* فاصله ۲۴ پیکسلی از هر دو سمت صفحه */
+    max-width: 1400px;
+    margin: 40px auto; /* مرکزچین شدن در صفحه و فاصله از بخش‌های بالا و پایین */
+
+    background: linear-gradient(135deg, rgba(225, 29, 72, 0.45) 0%, var(--color-primary-hover, #be123c) 40%, #be123c 70%, var(--color-secondary-base) 100%);
+    background-size: 300% 300%;
+    animation: liveGradientFlow 14s ease infinite;
+    border: 1px solid rgba(225, 29, 72, 0.25);
+    border-radius: 16px; /* گرد کردن گوشه‌های نوار برای استایل مدرن و فاصله‌دار */
+    /* افکت سه‌بعدی و سایه عمیق */
+    box-shadow: inset 0 6px 15px rgba(0, 0, 0, 0.5), 0 12px 35px rgba(0, 0, 0, 0.4);
+    padding: 20px 16px;
+    position: relative;
+    overflow: hidden;
+}
+
+@keyframes liveGradientFlow {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.stories-bar-container {
+    width: 100%;
+    margin: 0 auto;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.stories-bar-scroll {
+    width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    display: flex;
+    justify-content: flex-start;
+    overflow-y: visible;
+    padding: 14px 0;
+    margin: -14px 0;
+}
+
+    .stories-bar-scroll::-webkit-scrollbar {
+        display: none;
+    }
+
+.stories-bar-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    margin: 0 auto;
+    min-width: max-content;
+    padding: 0 16px;
+}
+
+/* آیتم استوری با کادر ظریف‌تر */
+.story-mini-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 2px; /* کاهش ضخامت کادر بیرونی */
+    border-radius: 50%;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.25);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+    .story-mini-item:hover {
+        background: rgba(225, 29, 72, 0.25);
+        border-color: var(--color-primary-contrast, #ffffff);
+        transform: translateY(-6px) scale(1.08);
+        box-shadow: 0 14px 26px rgba(225, 29, 72, 0.45), 0 6px 12px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+        z-index: 10;
+    }
+
+/* حلقه گرادینت ظریف‌تر و در عوض افزایش اندازه عکس داخلی */
+.story-mini-ring {
+    width: 60px; /* افزایش سایز کل حلقه برای بزرگ‌تر شدن عکس */
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--color-primary-subtle, #ffe4e6) 0%, var(--color-primary-base, #e11d48) 50%, var(--color-secondary-base, #7c3aed) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5px; /* ضخامت خط گرادینت کمتر و ظریف‌تر شد */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25), inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+    .story-mini-ring img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        background: #18181b;
+    }
+
+/* ریسپانسیو موبایل */
+@media (max-width: 768px) {
+    .stories-bar-section {
+        width: calc(100% - 24px);
+        border-radius: 14px;
+        padding: 16px 8px;
+    }
+
+    .story-mini-ring {
+        width: 50px;
+        height: 50px;
+    }
+}
+
+.sv[hidden] {
+    display: none;
+}
+
+.sv {
+    position: fixed;
+    inset: 0;
+    z-index: 3000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sv-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, .85);
+}
+
+.sv-box {
+    position: relative;
+    width: min(420px, 100vw);
+    height: min(780px, 100dvh);
+    background: #000;
+    border-radius: 16px;
+    overflow: hidden;
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+@media (max-width: 480px) {
+    .sv-box {
+        border-radius: 0;
+        height: 100dvh;
+    }
+}
+
+.sv-media {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sv-media img,
+.sv-media video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+    -webkit-user-drag: none;
+    user-drag: none;
+}
+
+.sv-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    z-index: 2;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.sv-zone-prev {
+    left: 0;
+}
+
+.sv-zone-next {
+    right: 0;
+}
+
+.sv-progress {
+    position: absolute;
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    display: flex;
+    gap: 4px;
+    z-index: 5;
+    direction: ltr;
+    pointer-events: none;
+}
+
+.sv-seg {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, .3);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.sv-seg > i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #9d174d, #be185d, #ec4899);
+    border-radius: 2px;
+}
+
+.sv-seg.done > i {
+    width: 100%;
+}
+
+.sv-top {
+    position: absolute;
+    top: 18px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 14px 24px;
+    z-index: 4;
+    color: #fff;
+    background: linear-gradient(rgba(0, 0, 0, .55), transparent);
+    pointer-events: none;
+}
+
+.sv-top > * {
+    pointer-events: auto;
+}
+
+.sv-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.sv-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 2px solid #be185d;
+    background: #222;
+}
+
+.sv-title {
+    font-weight: 700;
+    font-size: .95rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sv-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.sv-btn {
+    background: rgba(255, 255, 255, .16);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, .2);
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    transition: background .2s, transform .15s;
+}
+
+.sv-btn:hover {
+    background: rgba(255, 255, 255, .28);
+}
+
+.sv-btn:active {
+    transform: scale(.92);
+}
+
+.sv-btn svg {
+    width: 18px;
+    height: 18px;
+    display: block;
+}
+
+.sv-btn[hidden] {
+    display: none;
+}
+
+.sv-caption {
+    position: absolute;
+    bottom: 14px;
+    left: 12px;
+    right: 12px;
+    padding: 12px 14px;
+    color: #fff;
+    font-size: .92rem;
+    line-height: 1.8;
+    background: rgba(255, 255, 255, .14);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid rgba(255, 255, 255, .22);
+    border-radius: 14px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .25);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, .5);
+    max-height: 35%;
+    overflow-y: auto;
+    white-space: pre-wrap;
+    z-index: 4;
+    pointer-events: auto;
+}
+
+.sv-caption[hidden] {
+    display: none;
+}
+
+.sv.paused .sv-top,
+.sv.paused .sv-caption,
+.sv.paused .sv-progress {
+    opacity: 0;
+    transition: opacity .2s;
+}
+
+.sv-top,
+.sv-caption,
+.sv-progress {
+    transition: opacity .2s;
+}

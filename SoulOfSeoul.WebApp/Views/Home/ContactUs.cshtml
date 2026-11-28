@@ -1,0 +1,194 @@
+@using SoulOfSeoul.Application.DTOs.Contact
+@model CreateContactDto
+@{
+    ViewData["Title"] = "ارتباط با ما";
+    ViewData["Description"] = "برای پشتیبانی، درخواست مجوز، همکاری یا ارسال بازخورد با روح سئول تماس بگیرید. پاسخ‌گویی معمولاً ظرف ۴۸ ساعت کاری.";
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/policies.css" data-page-style="true" asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/policies.min.css" data-page-style="true" asp-append-version="true" />
+    </environment>
+}
+
+<article class="policies-page contact-page site-container" dir="rtl" aria-labelledby="contact-title">
+    <nav class="policies-breadcrumb" aria-label="مسیر صفحه">
+        <ol>
+            <li><a href="/">خانه</a></li>
+            <li aria-current="page">ارتباط با ما</li>
+        </ol>
+    </nav>
+
+    <header class="policies-hero apple-hero-scope contact-hero">
+        <div class="policies-hero__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 9.2 9.2 0 0 1-3.3-.6L4 20l1.3-4A7.5 7.5 0 1 1 20 11.5Z" />
+                <path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke-width="2.5" />
+            </svg>
+        </div>
+        <p class="policies-hero__eyebrow">صدای شما برای ما مهم است</p>
+        <h1 id="contact-title">ارتباط با ما</h1>
+        <p class="policies-hero__lead">سؤال، پیشنهاد یا درخواست همکاری دارید؟ پیام خود را برای ما بفرستید تا راهنمایی‌تان کنیم.</p>
+        <div class="policies-hero__meta">
+            <span>پاسخ‌گویی معمولاً ظرف ۴۸ ساعت کاری</span>
+            <span>پشتیبانی از طریق فرم امن وب‌سایت</span>
+        </div>
+    </header>
+
+    <div class="contact-layout">
+        <section class="contact-panel" aria-labelledby="contact-form-title">
+            <header class="contact-panel__header">
+                <div>
+                    <span class="contact-panel__eyebrow">یک پیام کافی است</span>
+                    <h2 id="contact-form-title">پیام خود را ارسال کنید</h2>
+                    <p>فیلدهای ستاره‌دار الزامی هستند. موضوع درست کمک می‌کند پیام سریع‌تر به تیم مناسب برسد.</p>
+                </div>
+                <span class="contact-panel__step" aria-hidden="true">۰۱</span>
+            </header>
+
+            <form asp-action="ContactUs" asp-controller="Home" method="post" id="contactForm" novalidate>
+                @Html.AntiForgeryToken()
+                @if (TempData["Success"] is string success)
+                {
+                    <div class="contact-alert contact-alert--success" role="status">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m8 12 2.5 2.5L16 9" /></svg>
+                        <span>@success</span>
+                    </div>
+                }
+                <div asp-validation-summary="ModelOnly" class="contact-alert contact-alert--error" role="alert"></div>
+
+                <div class="contact-form-grid">
+                    <div class="contact-field">
+                        <label asp-for="Name">نام شما <span class="contact-required" aria-hidden="true">*</span></label>
+                        <input asp-for="Name" maxlength="100" autocomplete="name" placeholder="نام و نام خانوادگی" required aria-describedby="nameError" />
+                        <span asp-validation-for="Name" class="contact-field__error" id="nameError"></span>
+                    </div>
+                    <div class="contact-field">
+                        <label asp-for="Email">ایمیل <span class="contact-required" aria-hidden="true">*</span></label>
+                        <input asp-for="Email" type="email" maxlength="254" autocomplete="email" inputmode="email" dir="ltr" placeholder="you@example.com" required aria-describedby="emailError" />
+                        <span asp-validation-for="Email" class="contact-field__error" id="emailError"></span>
+                    </div>
+                    <div class="contact-field contact-field--full">
+                        <label asp-for="Subject">موضوع پیام <span class="contact-required" aria-hidden="true">*</span></label>
+                        <div class="contact-select-wrap">
+                            <select asp-for="Subject" required aria-describedby="subjectError">
+                                <option value="" disabled selected>موضوع مرتبط را انتخاب کنید</option>
+                                <option value="1">پشتیبانی و راهنمایی</option>
+                                <option value="2">صدور مجوز و لایسنس</option>
+                                <option value="3">همکاری و معرفی هنرمند</option>
+                                <option value="4">پیشنهاد، انتقاد یا سایر موارد</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m7 10 5 5 5-5" /></svg>
+                        </div>
+                        <span asp-validation-for="Subject" class="contact-field__error" id="subjectError"></span>
+                    </div>
+                    <div class="contact-field contact-field--full">
+                        <label asp-for="TextMessage">متن پیام <span class="contact-required" aria-hidden="true">*</span></label>
+                        <textarea asp-for="TextMessage" rows="7" minlength="10" maxlength="1000" required placeholder="سؤال یا درخواست خود را با جزئیات کافی بنویسید..." aria-describedby="messageHelp messageError charCounter"></textarea>
+                        <div class="contact-field__meta">
+                            <span id="messageHelp">حداقل ۱۰ نویسه؛ رمز عبور یا اطلاعات حساس را ارسال نکنید.</span>
+                            <span class="contact-counter" id="charCounter" aria-live="polite">۰ / ۱۰۰۰</span>
+                        </div>
+                        <span asp-validation-for="TextMessage" class="contact-field__error" id="messageError"></span>
+                    </div>
+                </div>
+
+                <div class="contact-form-footer">
+                    <p>با ارسال پیام، خواندن و پذیرش <a href="/privacy">سیاست حریم خصوصی</a> را تأیید می‌کنید.</p>
+                    <button type="submit" class="contact-submit" id="submitBtn" aria-live="polite">
+                        <span class="contact-submit__label">ارسال پیام</span>
+                        <svg class="contact-submit__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 3-7 18-4-7-7-4L21 3Z" /><path d="M10 14 21 3" /></svg>
+                        <span class="contact-submit__spinner" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <aside class="contact-info" aria-label="راهنمای ارتباط با ما">
+            <section class="contact-info-card contact-info-card--featured">
+                <span class="contact-info-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></svg>
+                </span>
+                <div>
+                    <span class="contact-info-card__eyebrow">زمان پاسخ‌گویی</span>
+                    <h2>معمولاً تا ۴۸ ساعت کاری</h2>
+                    <p>پیام‌ها به ترتیب دریافت بررسی می‌شوند. در روزهای تعطیل، پاسخ‌گویی ممکن است کمی بیشتر طول بکشد.</p>
+                </div>
+            </section>
+
+            <section class="contact-info-card">
+                <span class="contact-info-card__icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4.5 6v5.6c0 4.3 3 7.8 7.5 9.4 4.5-1.6 7.5-5.1 7.5-9.4V6L12 3Z" /><path d="m8.8 12 2 2 4.4-4.5" /></svg>
+                </span>
+                <div>
+                    <span class="contact-info-card__eyebrow">حفظ اطلاعات</span>
+                    <h3>پیام شما محرمانه بررسی می‌شود</h3>
+                    <p>اطلاعات ارسالی فقط برای پاسخ و بررسی درخواست استفاده می‌شود. جزئیات بیشتر در <a href="/privacy">سیاست حریم خصوصی</a> آمده است.</p>
+                </div>
+            </section>
+
+            <section class="contact-topics" aria-labelledby="contact-topics-title">
+                <h3 id="contact-topics-title">برای هر درخواست، موضوع مناسب</h3>
+                <ul>
+                    <li><span aria-hidden="true">۰۱</span> مشکل ورود، حساب یا پخش</li>
+                    <li><span aria-hidden="true">۰۲</span> مجوز موسیقی و گزارش تخلف</li>
+                    <li><span aria-hidden="true">۰۳</span> همکاری و معرفی هنرمند</li>
+                    <li><span aria-hidden="true">۰۴</span> پیشنهاد برای بهتر شدن سایت</li>
+                </ul>
+            </section>
+
+            <section class="contact-guide" aria-labelledby="contact-guide-title">
+                <h3 id="contact-guide-title">پیش از ارسال پیام</h3>
+                <p>اگر پاسخ سؤال‌تان در بخش سوالات متداول وجود دارد، همان راهنما را امتحان کنید. برای درخواست‌های مربوط به یک اثر، نشانی دقیق صفحه را در متن پیام بنویسید.</p>
+                <a href="#contact-faq">مشاهده سوالات متداول <span aria-hidden="true">↓</span></a>
+            </section>
+        </aside>
+    </div>
+
+    <section class="contact-faq" id="contact-faq" aria-labelledby="contact-faq-title">
+        <header>
+            <span class="contact-panel__eyebrow">شاید پاسخ همین‌جا باشد</span>
+            <h2 id="contact-faq-title">سوالات متداول</h2>
+            <p>پاسخ چند سؤال پرتکرار را قبل از ارسال پیام ببینید.</p>
+        </header>
+        <div class="contact-faq__list">
+            <details class="faq-item" open>
+                <summary>چطور می‌توانم حساب کاربری بسازم؟</summary>
+                <div class="faq-content"><p>از بخش ثبت‌نام وب‌سایت، نام کاربری، ایمیل و رمز عبور را وارد کنید. برای تکمیل فرایند، پیام تأیید ارسال‌شده به ایمیل خود را بررسی کنید.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>ایمیل تأیید یا پیام پشتیبانی دریافت نکرده‌ام.</summary>
+                <div class="faq-content"><p>پوشه اسپم و تبلیغات ایمیل خود را بررسی کنید و مطمئن شوید نشانی ایمیل درست وارد شده است. اگر پیام همچنان نرسید، از همین فرم با موضوع «پشتیبانی و راهنمایی» برای ما بنویسید.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>رمز عبورم را فراموش کرده‌ام. چه کار کنم؟</summary>
+                <div class="faq-content"><p>از گزینه بازیابی رمز عبور در صفحه ورود استفاده کنید. به ایمیل ثبت‌شده دسترسی داشته باشید و برای حفظ امنیت، رمز عبور خود را در پیام پشتیبانی ارسال نکنید.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>برای استفاده از آثار موسیقی به چه مجوزی نیاز دارم؟</summary>
+                <div class="faq-content"><p>نوع مجوز به شیوه استفاده بستگی دارد. در پیام خود، اثر، صفحه مربوط و هدف استفاده را دقیق توضیح دهید و موضوع «صدور مجوز و لایسنس» را انتخاب کنید تا درخواست شما بررسی شود.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>چطور می‌توانم درخواست حذف حساب یا اطلاعاتم را ثبت کنم؟</summary>
+                <div class="faq-content"><p>از فرم ارتباط با ما درخواست خود را با ایمیل حساب ثبت‌شده ارسال کنید. ممکن است برای جلوگیری از حذف غیرمجاز، هویت و مالکیت حساب شما بررسی شود.</p></div>
+            </details>
+            <details class="faq-item">
+                <summary>برای همکاری یا معرفی هنرمند چه اطلاعاتی لازم است؟</summary>
+                <div class="faq-content"><p>نام هنرمند یا پروژه، نوع همکاری و راه ارتباطی خود را بنویسید. اگر محتوای نمونه یا لینک رسمی دارید، آن را نیز در متن پیام قرار دهید تا بررسی دقیق‌تری انجام شود.</p></div>
+            </details>
+        </div>
+    </section>
+
+    <script type="application/ld+json">
+        {
+          "@@context": "https://schema.org",
+          "@@type": "ContactPage",
+          "name": "ارتباط با روح سئول",
+          "description": "فرم پشتیبانی، درخواست مجوز، همکاری و ارسال بازخورد به تیم روح سئول.",
+          "inLanguage": "fa-IR"
+        }
+    </script>
+</article>

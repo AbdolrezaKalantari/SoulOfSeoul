@@ -1,0 +1,124 @@
+﻿@{
+    ViewData["Title"] = "Soul of Seoul | دنیای موسیقی و فرهنگ کره‌ای";
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/Story.css" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/Story.min.css" data-page-style asp-append-version="true" />
+    </environment>
+}
+<partial name="_heroSection" />
+
+<section class="top-albums-section">
+    <div class="section-header">
+        <span class="section-tag">شنیده شده ترین ها</span>
+        <h2>برترین آلبوم های ماه</h2>
+    </div>
+    <div class="vinyl-grid">
+        <div class="vinyl-player-card" data-album="1">
+            <div class="vinyl-hanger">
+                <div class="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-label" style="background:linear-gradient(135deg,#e11d48,#fb7185)">
+                        <div class="vinyl-center-hole"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="album-control-card">
+                <div class="album-info">
+                    <span class="artist-tag">LE SSERAFIM</span>
+                    <h3 class="track-title">Midnight Echoes</h3>
+                </div>
+                <div class="player-progress">
+                    <span class="time current">0:00</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0"></div></div>
+                    <span class="time total">3:45</span>
+                </div>
+                <div class="player-controls">
+                    <button class="ctrl-btn" aria-label="تمام صفحه"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></button>
+                    <button class="ctrl-btn" aria-label="قبلی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20" /><line x1="5" y1="4" x2="5" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="play-pause-btn" aria-label="پخش/توقف">
+                        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+                    </button>
+                    <button class="ctrl-btn" aria-label="بعدی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="ctrl-btn" aria-label="تکرار"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></button>
+                </div>
+            </div>
+        </div>
+        <div class="vinyl-player-card" data-album="2">
+            <div class="vinyl-hanger">
+                <div class="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-label" style="background:linear-gradient(135deg,#6366f1,#a855f7)">
+                        <div class="vinyl-center-hole"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="album-control-card">
+                <div class="album-info">
+                    <span class="artist-tag">NEWJEANS</span>
+                    <h3 class="track-title">Neon Seoul</h3>
+                </div>
+                <div class="player-progress">
+                    <span class="time current">0:00</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0"></div></div>
+                    <span class="time total">4:12</span>
+                </div>
+                <div class="player-controls">
+                    <button class="ctrl-btn" aria-label="تمام صفحه"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></button>
+                    <button class="ctrl-btn" aria-label="قبلی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20" /><line x1="5" y1="4" x2="5" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="play-pause-btn" aria-label="پخش/توقف">
+                        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+                    </button>
+                    <button class="ctrl-btn" aria-label="بعدی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="ctrl-btn" aria-label="تکرار"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></button>
+                </div>
+            </div>
+        </div>
+        <div class="vinyl-player-card" data-album="3">
+            <div class="vinyl-hanger">
+                <div class="vinyl-disc">
+                    <div class="vinyl-grooves"></div>
+                    <div class="vinyl-label" style="background:linear-gradient(135deg,#0ea5e9,#10b981)">
+                        <div class="vinyl-center-hole"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="album-control-card">
+                <div class="album-info">
+                    <span class="artist-tag">IU</span>
+                    <h3 class="track-title">Harmony of Seoul</h3>
+                </div>
+                <div class="player-progress">
+                    <span class="time current">0:00</span>
+                    <div class="progress-bar-bg"><div class="progress-bar-fill" style="width:0"></div></div>
+                    <span class="time total">5:01</span>
+                </div>
+                <div class="player-controls">
+                    <button class="ctrl-btn" aria-label="تمام صفحه"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" /></svg></button>
+                    <button class="ctrl-btn" aria-label="قبلی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="19 20 9 12 19 4 19 20" /><line x1="5" y1="4" x2="5" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="play-pause-btn" aria-label="پخش/توقف">
+                        <svg class="icon-play" viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                        <svg class="icon-pause" viewBox="0 0 24 24" width="18" height="18" fill="currentColor" style="display:none"><rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" /></svg>
+                    </button>
+                    <button class="ctrl-btn" aria-label="بعدی"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><polygon points="5 4 15 12 5 20 5 4" /><line x1="19" y1="4" x2="19" y2="20" stroke="currentColor" stroke-width="2" /></svg></button>
+                    <button class="ctrl-btn" aria-label="تکرار"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9" /><path d="M3 11V9a4 4 0 0 1 4-4h14" /><polyline points="7 23 3 19 7 15" /><path d="M21 13v2a4 4 0 0 1-4 4H3" /></svg></button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@await Component.InvokeAsync("Story", new { take = 10 })
+
+@await Component.InvokeAsync("LatestAlbums")
+@await Component.InvokeAsync("OstAlbums")
+@await Component.InvokeAsync("RingtoneAlbums")
+@await Component.InvokeAsync("KoreanAlbums")
+@await Component.InvokeAsync("ChineseAlbums")
+@await Component.InvokeAsync("JapaneseAlbums")

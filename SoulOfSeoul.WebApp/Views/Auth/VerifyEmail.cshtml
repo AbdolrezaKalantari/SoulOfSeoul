@@ -1,0 +1,50 @@
+﻿@using SoulOfSeoul.WebApp.Models
+@model VerifyEmailViewModel
+@{
+    ViewData["Title"] = "تأیید ایمیل";
+}
+@section Styles {
+    <environment include="Development">
+        <link href="~/css/AuthContact.css" rel="stylesheet" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link href="~/css/AuthContact.min.css" rel="stylesheet" data-page-style asp-append-version="true" />
+    </environment>
+}
+<main class="login-page">
+    <section class="login-card verify-card">
+        @if (Model.Succeeded)
+        {
+            <div class="verify-icon verify-icon--success" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 6L9 17l-5-5" />
+                </svg>
+            </div>
+            <header class="login-header">
+                <h1 class="login-title">تأیید موفق</h1>
+                <p class="login-subtitle">@Model.Message</p>
+            </header>
+            <a asp-action="Login" class="login-submit verify-action">
+                <span class="login-submit-text">ورود به حساب</span>
+            </a>
+        }
+        else
+        {
+            <div class="verify-icon verify-icon--error" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6L6 18M6 6l12 12" />
+                </svg>
+            </div>
+            <header class="login-header">
+                <h1 class="login-title">تأیید ناموفق</h1>
+                <p class="login-subtitle">@Model.Message</p>
+            </header>
+            <a asp-action="ResendVerification" asp-route-email="@Model.Email" class="login-submit verify-action">
+                <span class="login-submit-text">ارسال مجدد لینک تأیید</span>
+            </a>
+            <p class="register-login-link">
+                <a asp-action="Login" class="login-link">بازگشت به ورود</a>
+            </p>
+        }
+    </section>
+</main>

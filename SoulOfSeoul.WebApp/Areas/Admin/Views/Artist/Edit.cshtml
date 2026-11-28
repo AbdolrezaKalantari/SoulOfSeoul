@@ -1,0 +1,197 @@
+﻿@using SoulOfSeoul.Application.DTOs.Artist
+@using SoulOfSeoul.Domain.Emuns
+@model UpdateArtistDto
+@{
+    ViewData["Title"] = "ویرایش هنرمند";
+    var currentProfile = ViewData["CurrentProfileImagePath"] as string;
+    var currentCover = ViewData["CurrentCoverImagePath"] as string;
+}
+
+<div class="page-header edit-header">
+    <div>
+        <h1>ویرایش هنرمند</h1>
+        <p class="page-subtitle edit-subtitle">@Model.Name</p>
+    </div>
+    <a class="btn btn-outline" asp-area="Admin" asp-controller="Artist" asp-action="Index">بازگشت</a>
+</div>
+
+<form asp-area="Admin" asp-controller="Artist" asp-action="Edit" asp-route-id="@Model.Id" method="post" enctype="multipart/form-data" id="editForm">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="Id" />
+
+    @if (!ViewData.ModelState.IsValid)
+    {
+        <div class="alert alert-danger">
+            <div asp-validation-summary="ModelOnly"></div>
+        </div>
+    }
+
+    <div class="card edit-card">
+        <h2 class="card-header edit-card-title">اطلاعات اصلی</h2>
+        <div class="card-body form-grid">
+            <div class="form-group form-field">
+                <label asp-for="Name">نام انگلیسی</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="NameFa">نام فارسی</label>
+                <input asp-for="NameFa" class="form-control" />
+                <span asp-validation-for="NameFa" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="NativeName">نام بومی</label>
+                <input asp-for="NativeName" class="form-control" />
+                <span asp-validation-for="NativeName" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="Slug">اسلاگ</label>
+                <input asp-for="Slug" dir="ltr" class="form-control" />
+                <span class="field-hint">خالی بگذارید تا اسلاگ فعلی حفظ شود.</span>
+                <span asp-validation-for="Slug" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card edit-card">
+        <h2 class="card-header edit-card-title">مشخصات</h2>
+        <div class="card-body form-grid">
+            <div class="form-group form-field">
+                <label asp-for="ArtistType">نوع هنرمند</label>
+                <select asp-for="ArtistType" asp-items="Html.GetEnumSelectList<ArtistType>()" class="form-control"></select>
+                <span asp-validation-for="ArtistType" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="Country">کشور</label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="CompanyName">شرکت</label>
+                <input asp-for="CompanyName" class="form-control" />
+                <span asp-validation-for="CompanyName" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="Debut">تاریخ شروع فعالیت</label>
+                <input asp-for="Debut" type="date" class="form-control" />
+                <span asp-validation-for="Debut" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="FollowersCount">تعداد دنبال‌کننده (اینستاگرام)</label>
+                <input asp-for="FollowersCount" type="number" min="0" class="form-control" />
+                <span asp-validation-for="FollowersCount" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label>وضعیت</label>
+                <label class="status-box">
+                    <input asp-for="IsActive" type="checkbox" />
+                    <span class="status-track"></span>
+                    <span class="status-text" id="statusText">@(Model.IsActive ? "فعال" : "غیرفعال")</span>
+                </label>
+                <span asp-validation-for="IsActive" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card edit-card">
+        <h2 class="card-header edit-card-title">درباره‌ی هنرمند</h2>
+        <div class="card-body form-grid">
+            <div class="form-group form-field form-full">
+                <label asp-for="Bio">بیوگرافی</label>
+                <textarea asp-for="Bio" rows="7" class="form-control"></textarea>
+                <span asp-validation-for="Bio" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card edit-card">
+        <h2 class="card-header edit-card-title">شبکه‌های اجتماعی</h2>
+        <div class="card-body form-grid">
+            <div class="form-group form-field">
+                <label asp-for="Instagram">اینستاگرام</label>
+                <input asp-for="Instagram" type="text" dir="ltr" placeholder="https://instagram.com/..." class="form-control" />
+                <span asp-validation-for="Instagram" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="Youtube">یوتیوب</label>
+                <input asp-for="Youtube" type="text" dir="ltr" placeholder="https://youtube.com/..." class="form-control" />
+                <span asp-validation-for="Youtube" class="field-error"></span>
+            </div>
+
+            <div class="form-group form-field">
+                <label asp-for="Spotify">اسپاتیفای</label>
+                <input asp-for="Spotify" type="text" dir="ltr" placeholder="https://open.spotify.com/..." class="form-control" />
+                <span asp-validation-for="Spotify" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="card edit-card">
+        <h2 class="card-header edit-card-title">تصاویر</h2>
+        <div class="card-body image-grid">
+            <div class="image-box">
+                <span class="image-box-title">تصویر پروفایل</span>
+                <div class="image-current">
+                    @if (!string.IsNullOrEmpty(currentProfile))
+                    {
+                        <img src="@currentProfile" alt="پروفایل فعلی" class="image-preview profile" />
+                    }
+                    else
+                    {
+                        <span class="image-empty">تصویری ثبت نشده است</span>
+                    }
+                </div>
+                <input asp-for="ProfileImage" type="file" accept="image/*" data-preview="profile-preview" class="form-control" />
+                <img id="profile-preview" class="image-new-preview" hidden alt="پیش‌نمایش" />
+                <span class="field-hint">برای حفظ تصویر فعلی خالی بگذارید.</span>
+                <span asp-validation-for="ProfileImage" class="field-error"></span>
+            </div>
+
+            <div class="image-box">
+                <span class="image-box-title">تصویر کاور</span>
+                <div class="image-current">
+                    @if (!string.IsNullOrEmpty(currentCover))
+                    {
+                        <img src="@currentCover" alt="کاور فعلی" class="image-preview cover" />
+                    }
+                    else
+                    {
+                        <span class="image-empty">تصویری ثبت نشده است</span>
+                    }
+                </div>
+                <input asp-for="CoverImage" type="file" accept="image/*" data-preview="cover-preview" class="form-control" />
+                <img id="cover-preview" class="image-new-preview" hidden alt="پیش‌نمایش" />
+                <span class="field-hint">برای حفظ تصویر فعلی خالی بگذارید. پیشنهاد: تصویر افقی، نزدیک به ۴:۱.</span>
+                <span asp-validation-for="CoverImage" class="field-error"></span>
+            </div>
+        </div>
+    </div>
+
+    <div class="form-actions">
+        <button type="submit" class="btn btn-primary btn-save" id="saveBtn">ذخیره تغییرات</button>
+        <a asp-area="Admin" asp-controller="Artist" asp-action="Index" class="btn btn-outline btn-cancel">انصراف</a>
+    </div>
+</form>
+
+<div class="saving-overlay" id="savingOverlay" role="alert" aria-live="assertive">
+    <div class="saving-box">
+        <div class="saving-spinner"></div>
+        <div class="saving-title">در حال ذخیره‌سازی...</div>
+        <div class="saving-sub">لطفاً صبر کنید و صفحه را نبندید</div>
+        <div class="saving-bar"></div>
+    </div>
+</div>
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

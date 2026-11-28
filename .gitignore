@@ -1,0 +1,51 @@
+## .NET build output
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio and IDE state
+.vs/
+.vscode/
+.idea/
+*.rsuser
+
+## Local configuration and secrets
+appsettings.Development.json
+appsettings.Production.json
+appsettings.Staging.json
+appsettings.Local.json
+appsettings.*.local.json
+.env
+.env.*
+!.env.example
+secrets.json
+sixlabors.lic
+*.pfx
+*.p12
+*.pem
+*.key
+
+## Local data and logs
+*.db
+*.db-shm
+*.db-wal
+*.mdf
+*.ldf
+*.log
+logs/
+uploads/
+
+## Operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+## Test and coverage output
+TestResults/
+coverage/
+*.coverage
+*.coveragexml

@@ -1,0 +1,176 @@
+﻿@{
+    ViewData["Title"] = "هنرمندان";
+    ViewData["Description"] = "با هنرمندان موسیقی آسیای شرقی از کره، ژاپن و چین آشنا شوید: بیوگرافی، سبک و اطلاعات کامل کی‌پاپ، جی‌پاپ و سی‌پاپ.";
+}
+
+@section Styles {
+    <environment include="Development">
+        <link rel="stylesheet" href="~/css/artists.css" data-page-style asp-append-version="true" />
+    </environment>
+    <environment exclude="Development">
+        <link rel="stylesheet" href="~/css/artists.min.css" data-page-style asp-append-version="true" />
+    </environment>
+}
+<section class="artists-hero" id="artistsHero" aria-labelledby="artistsHeroTitle">
+    <div class="site-container artists-hero__inner">
+        <div class="artists-hero__content">
+            <span class="artists-hero__badge">هنرمندان آسیا را بشناسید</span>
+            <h1 class="artists-hero__title" id="artistsHeroTitle">با هنرمندان موسیقی آسیای شرقی آشنا شوید</h1>
+            <p class="artists-hero__subtitle">
+                بیوگرافی، گروه‌ها و سولوهای محبوب را جستجو کنید و دنیای کی‌پاپ، جی‌پاپ و سی‌پاپ را کشف کنید.
+            </p>
+        </div>
+
+        <form class="search-bar artists-hero__search" role="search" data-prevent-submit>
+            <svg class="search-bar__icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M21 21l-4.3-4.3"></path>
+            </svg>
+            <label class="visually-hidden" for="artistSearch">جستجوی نام هنرمند</label>
+            <input type="search" id="artistSearch" name="q" placeholder="جست‌وجوی نام هنرمند..." autocomplete="off" inputmode="search" aria-controls="artistsGrid" />
+        </form>
+    </div>
+</section>
+
+<section class="filter-bar" aria-label="فیلتر هنرمندان">
+    <div class="site-container filter-bar__inner">
+
+        <div class="filter-toolbar">
+            <!-- نوع هنرمند -->
+            <div class="filter-chips" role="group" aria-label="نوع هنرمند">
+                <button class="chip is-active" data-group="type" data-value="all" type="button">همه</button>
+                @foreach (var t in Model.Types)
+                {
+                    <button class="chip" data-group="type" data-value="@t.Value" type="button">@t.Title</button>
+                }
+            </div>
+
+            <div class="filter-tools">
+                <label class="filter-field">
+                    <span class="filter-field__label">کشور</span>
+                    <select id="countryFilter">
+                        <option value="">همه کشورها</option>
+                        @foreach (var c in Model.Countries)
+                        {
+                            <option value="@c">@c</option>
+                        }
+                    </select>
+
+                </label>
+
+                <label class="filter-field">
+                    <span class="filter-field__label">مرتب‌سازی</span>
+                    <select id="sortSelect">
+                        <option value="newest">جدیدترین</option>
+                        <option value="oldest">قدیمی‌ترین</option>
+                        <option value="name-asc">نام (الف تا ی)</option>
+                        <option value="name-desc">نام (ی تا الف)</option>
+                    </select>
+                </label>
+
+                <button class="filter-reset" id="resetFilters" type="button" hidden>پاک کردن فیلترها</button>
+
+                <p class="filter-summary" aria-live="polite">
+                    <span id="resultCount">۰</span> هنرمند
+                </p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+
+@{
+    static string FormatCount(int n) => n switch
+    {
+        >= 1_000_000 => (n / 1_000_000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "M",
+        >= 1_000 => (n / 1_000d).ToString("0.#", System.Globalization.CultureInfo.InvariantCulture) + "K",
+        _ => n.ToString()
+    };
+}
+
+<section class="site-container artists-section">
+    <h2 class="visually-hidden">فهرست هنرمندان</h2>
+
+    <div class="artists-grid" id="artistsGrid">
+        @for (var i = 0; i < Model.Artists.Count; i++)
+        {
+            var a = Model.Artists[i];
+            var title = a.NameFa ?? a.Name;
+            var profileUrl = $"/artists/{a.Slug}";
+            var search = $"{a.Name} {a.NameFa} {a.NativeName}".ToLowerInvariant();
+            <article class="artist-card"
+                     data-type="@a.ArtistType"
+                     data-country="@a.Country"
+                     data-name="@title"
+                     data-search="@search"
+                     data-followers="@a.FollowersCount"
+                     data-created="@a.CreatedAt.ToString("yyyy-MM-dd")">
+
+                <div class="artist-card__media">
+                    @if (!string.IsNullOrWhiteSpace(a.CoverImagePath))
+                    {
+                        <img src="@a.CoverImagePath" alt="@title" width="400" height="460"  decoding="async" loading="@(i < 4 ? "eager" : "lazy")" />
+                    }
+                    else
+                    {
+                        <div class="artist-card__placeholder" aria-hidden="true">♪</div>
+                    }
+
+                    <span class="artist-card__type"><i class="artist-card__dot"></i>@a.ArtistTypeTitle</span>
+
+                    <a class="artist-card__profile" href="@profileUrl">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                            <path d="M19 12H5M12 19l-7-7 7-7" />
+                        </svg>
+                        مشاهده پروفایل
+                    </a>
+                </div>
+
+                <div class="artist-card__body">
+                    <h3 class="artist-card__name">@title</h3>
+                    <p class="artist-card__en" dir="ltr">@a.Name</p>
+                    @if (!string.IsNullOrWhiteSpace(a.NativeName))
+                    {
+                        <p class="artist-card__native" dir="auto">@a.NativeName</p>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(a.CompanyName))
+                    {
+                        <p class="artist-card__company">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                                <rect x="5" y="3" width="14" height="18" rx="1" />
+                                <path d="M9 7h2M13 7h2M9 11h2M13 11h2M9 15h2M13 15h2" />
+                            </svg>
+                            @a.CompanyName
+                        </p>
+                    }
+                </div>
+
+                <div class="artist-card__footer">
+                    <span class="artist-card__stat" title="کشور">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" />
+                        </svg>
+                        @a.Country
+                    </span>
+                    <span class="artist-card__stat artist-card__stat--followers" title="دنبال‌کننده" dir="ltr">
+                        @FormatCount(a.FollowersCount)
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <circle cx="9" cy="8" r="3.5" />
+                            <path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6M16 4.5a3.5 3.5 0 010 7M18 14.4c2.2.6 3.5 2.4 3.5 5.6" />
+                        </svg>
+                    </span>
+                </div>
+            </article>
+        }
+    </div>
+
+    <div class="artists-empty" id="artistsEmpty" hidden>
+        <p>هنرمندی با این فیلترها پیدا نشد.</p>
+    </div>
+</section>
+
+
+
+

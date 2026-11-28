@@ -1,0 +1,109 @@
+﻿@using SoulOfSeoul.Application.DTOs.Artist
+@using SoulOfSeoul.Domain.Emuns
+@model CreateArtistDto
+@{
+    ViewData["Title"] = "ثبت هنرمند";
+}
+
+<div class="page-header">
+    <h1>ثبت هنرمند جدید</h1>
+    <a class="btn btn-outline" asp-area="Admin" asp-controller="Artist" asp-action="Index">بازگشت</a>
+</div>
+
+<form asp-action="Create" method="post" enctype="multipart/form-data" class="card">
+    <div class="card-body">
+        <div asp-validation-summary="ModelOnly" class="form-error"></div>
+
+        <div class="grid grid-2 form-grid">
+            <div class="form-group">
+                <label asp-for="Name">نام هنرمند</label>
+                <input asp-for="Name" class="form-control" />
+                <span asp-validation-for="Name" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Slug">اسلاگ (اختیاری)</label>
+                <input asp-for="Slug" class="form-control" dir="ltr" placeholder="مثلاً bts" />
+                <span asp-validation-for="Slug" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NativeName">نام اصلی</label>
+                <input asp-for="NativeName" class="form-control" />
+                <span asp-validation-for="NativeName" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="NameFa">نام فارسی</label>
+                <input asp-for="NameFa" class="form-control" />
+                <span asp-validation-for="NameFa" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ArtistType">نوع هنرمند</label>
+                <select asp-for="ArtistType" asp-items="Html.GetEnumSelectList<ArtistType>()" class="form-control"></select>
+                <span asp-validation-for="ArtistType" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Country">کشور</label>
+                <input asp-for="Country" class="form-control" />
+                <span asp-validation-for="Country" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CompanyName">کمپانی</label>
+                <input asp-for="CompanyName" class="form-control" />
+                <span asp-validation-for="CompanyName" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Debut">تاریخ دبیو</label>
+                <input asp-for="Debut" type="date" class="form-control" />
+                <span asp-validation-for="Debut" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="FollowersCount">تعداد دنبال‌کننده</label>
+                <input asp-for="FollowersCount" type="number" min="0" class="form-control" />
+                <span asp-validation-for="FollowersCount" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="ProfileImage">تصویر پروفایل</label>
+                <input asp-for="ProfileImage" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                <span asp-validation-for="ProfileImage" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="CoverImage">تصویر کاور</label>
+                <input asp-for="CoverImage" type="file" accept="image/jpeg,image/png,image/webp" class="form-control" />
+                <span asp-validation-for="CoverImage" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Instagram">اینستاگرام</label>
+                <input asp-for="Instagram" class="form-control" dir="ltr" />
+                <span asp-validation-for="Instagram" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Youtube">یوتیوب</label>
+                <input asp-for="Youtube" class="form-control" dir="ltr" />
+                <span asp-validation-for="Youtube" class="form-error"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Spotify">اسپاتیفای</label>
+                <input asp-for="Spotify" class="form-control" dir="ltr" />
+                <span asp-validation-for="Spotify" class="form-error"></span>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label asp-for="Bio">بیوگرافی</label>
+            <textarea asp-for="Bio" rows="5" class="form-control"></textarea>
+            <span asp-validation-for="Bio" class="form-error"></span>
+            <div class="bio-toolbar"><button type="button" class="btn btn-outline btn-sm" id="bioLinkBtn">پیوند دادن متن انتخاب‌شده</button></div>
+        </div>
+
+        <label class="form-check">
+            <input asp-for="IsActive" type="checkbox" /> فعال باشد
+        </label>
+    </div>
+
+    <div class="card-body form-actions form-actions-bordered">
+        <button type="submit" class="btn btn-primary">ثبت هنرمند</button>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

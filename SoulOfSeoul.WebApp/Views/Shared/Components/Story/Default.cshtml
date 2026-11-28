@@ -1,0 +1,48 @@
+﻿@using SoulOfSeoul.Application.DTOs.Story
+@model List<StoryListItemDto>
+    <section class="stories-bar-section">
+        <div class="stories-bar-container">
+            <div class="stories-bar-scroll">
+                <div class="stories-bar-track">
+                    @for (var i = 0; i < Model.Count; i++)
+                    {
+                        var story = Model[i];
+                        <div class="story-mini-item" data-index="@i" role="button" tabindex="0">
+                            <div class="story-mini-ring">
+                                <img src="@story.CoverUrl" alt="@story.Title" loading="lazy" decoding="async" />
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </section>
+    <div id="storyViewer" class="sv" hidden>
+        <div class="sv-backdrop" data-sv-close></div>
+        <div class="sv-box" role="dialog" aria-modal="true">
+            <div class="sv-media" id="svMedia"></div>
+            <button type="button" class="sv-zone sv-zone-prev" id="svPrev" aria-label="قبلی"></button>
+            <button type="button" class="sv-zone sv-zone-next" id="svNext" aria-label="بعدی"></button>
+            <div class="sv-progress" id="svProgress"></div>
+            <div class="sv-top">
+                <div class="sv-user">
+                    <img class="sv-avatar" id="svAvatar" alt="" decoding="async" />
+                    <span class="sv-title" id="svTitle"></span>
+                </div>
+                <div class="sv-actions">
+                    <button type="button" id="svMute" class="sv-btn" hidden aria-label="صدا"></button>
+                    <button type="button" class="sv-btn" data-sv-close aria-label="بستن">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <line x1="6" y1="6" x2="18" y2="18" />
+                            <line x1="18" y1="6" x2="6" y2="18" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="sv-caption" id="svCaption" hidden></div>
+        </div>
+    </div>
+    <script type="application/json" id="storiesData">
+        @Json.Serialize(Model.Select(s => new
+        { id = s.Id, title = s.Title, description = s.Description, coverUrl = s.CoverUrl, contentUrl = s.ContentUrl, isVideo = s.IsVideo }))
+    </script>

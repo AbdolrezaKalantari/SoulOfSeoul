@@ -1,0 +1,122 @@
+﻿@model SoulOfSeoul.Application.DTOs.Contact.PagedResult<SoulOfSeoul.Application.DTOs.Story.StoryAdminListItemDto>
+@{
+    ViewData["Title"] = "استوری‌ها";
+}
+
+<div class="st-wrapper">
+
+    @if (TempData["Success"] is string successMsg)
+    {
+        <div class="alert alert-success st-alert st-alert-success">@successMsg</div>
+    }
+    @if (TempData["Error"] is string errorMsg)
+    {
+        <div class="alert alert-error st-alert st-alert-error">@errorMsg</div>
+    }
+
+    <div class="page-header st-header">
+        <div class="st-header-title">
+            <h3>لیست استوری‌ها</h3>
+            <span class="badge badge-info st-badge st-badge-blue">
+                تعداد کل: @Model.TotalCount.ToString("N0", new System.Globalization.CultureInfo("fa-IR"))
+            </span>
+        </div>
+        <a asp-action="Create" class="btn btn-primary st-btn-primary">+ استوری جدید</a>
+    </div>
+
+
+    <div class="card st-card">
+        @if (Model.Items.Count == 0)
+        {
+            <div class="st-empty">هنوز استوری‌ای ثبت نشده است.</div>
+        }
+        else
+        {
+            <div class="table-wrap">
+                <table class="table st-table">
+                    <thead>
+                        <tr>
+                            <th>کاور</th>
+                            <th>عنوان</th>
+                            <th>نوع</th>
+                            <th>وضعیت</th>
+                            <th>تاریخ ایجاد</th>
+                            <th>انقضا</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model.Items)
+                        {
+                            <tr>
+                                <td>
+                                    <img src="@item.CoverUrl" alt="" class="st-thumb" />
+                                </td>
+                                <td>
+                                    <div class="st-title">@item.Title</div>
+                                </td>
+                                <td>
+                                    @if (item.IsVideo)
+                                    {
+                                        <span class="badge badge-info st-badge st-badge-blue">ویدیو</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-muted st-badge st-badge-gray">تصویر</span>
+                                    }
+                                </td>
+                                <td>
+                                    @if (item.IsExpired)
+                                    {
+                                        <span class="badge badge-danger st-badge st-badge-red">منقضی شده</span>
+                                    }
+                                    else if (item.IsActive)
+                                    {
+                                        <span class="badge badge-success st-badge st-badge-green">فعال</span>
+                                    }
+                                    else
+                                    {
+                                        <span class="badge badge-muted st-badge st-badge-gray">غیرفعال</span>
+                                    }
+                                </td>
+                                <td>@item.CreatedAt.ToShamsi()</td>
+                                <td>@item.ExpiresAt.ToShamsi()</td>
+                                <td>
+                                    <form asp-action="Delete" asp-route-id="@item.Id" method="post"
+                                          data-confirm="این استوری حذف شود؟">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="btn btn-danger btn-sm st-btn st-btn-danger">حذف</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            @if (Model.TotalPages > 1)
+            {
+                var fa = new System.Globalization.CultureInfo("fa-IR");
+                <div class="st-pager">
+                    <a asp-action="Index" asp-route-page="@(Model.PageNumber - 1)" asp-route-pageSize="@Model.PageSize"
+                       class="@(Model.HasPrevious ? "" : "disabled")">قبلی</a>
+
+                    @for (int i = 1; i <= Model.TotalPages; i++)
+                    {
+                        if (i == Model.PageNumber)
+                        {
+                            <span class="active">@i.ToString("N0", fa)</span>
+                        }
+                        else
+                        {
+                            <a asp-action="Index" asp-route-page="@i" asp-route-pageSize="@Model.PageSize">@i.ToString("N0", fa)</a>
+                        }
+                    }
+
+                    <a asp-action="Index" asp-route-page="@(Model.PageNumber + 1)" asp-route-pageSize="@Model.PageSize"
+                       class="@(Model.HasNext ? "" : "disabled")">بعدی</a>
+                </div>
+            }
+        }
+    </div>
+</div>

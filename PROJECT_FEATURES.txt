@@ -1,0 +1,17 @@
+Soul Of Seoul - Resume Project Features
+Developer: Abdolreza-kalantari
+
+- Persian-language music catalog built with ASP.NET Core 8 MVC and a layered architecture.
+- Album and artist browsing, album details, and categorized home-page collections.
+- Audio track downloads with ID3 metadata and embedded album artwork.
+- WebP image processing and FTP-based storage for covers, audio, and story media.
+- Expiring image and video stories with scheduled database and storage cleanup through Hangfire.
+- User registration, login, logout, email verification, and password recovery/change workflows.
+- JWT access tokens stored in secure HTTP-only cookies and rotating refresh-token sessions.
+- BCrypt password hashing and configurable session limits by account type.
+- Contact form, contact management, and automated email responses.
+- Administrative dashboards for users, content, storage statistics, and application logs.
+- Fixed-window IP rate limiting, HTTPS redirection, HSTS outside development, anti-forgery validation on cookie-authenticated forms, and role-based admin authorization.
+- Entity Framework Core data access, SQL Server persistence, and checked-in database migrations.
+
+Technical stack: C#, ASP.NET Core 8, Entity Framework Core, SQL Server, Hangfire, JWT, BCrypt, MailKit, FluentFTP, ImageSharp, TagLibSharp, Bootstrap, and jQuery.
